@@ -35,9 +35,9 @@ export const hero = {
 
 /** Header links. "Contact" sits separately at the far right. */
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Menu", href: "#menu" },
+  { label: "About", href: "/about" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "Menu", href: "/menu" },
 ] as const;
 
 export const contact = { label: "Contact", href: "#visit" } as const;
@@ -59,6 +59,7 @@ export const about = {
 export const menu = {
   eyebrow: "Menu",
   heading: "Your guide to our services",
+  intro: "Aesthetic, wellness and fitness offerings.",
 } as const;
 
 export type Service = {

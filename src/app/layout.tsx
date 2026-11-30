@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 import { SectionPill } from "@/components/SectionPill";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
@@ -14,7 +15,10 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — Aesthetics, beauty, movement and wellness in Lekki, Lagos`,
+  title: {
+    default: `${site.name} — Aesthetics, beauty, movement and wellness in Lekki, Lagos`,
+    template: `%s — ${site.name}`,
+  },
   description: site.description,
   openGraph: {
     title: site.name,
@@ -33,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll />
         <SiteHeader />
         {children}
+        <SiteFooter />
         <SectionPill />
       </body>
     </html>

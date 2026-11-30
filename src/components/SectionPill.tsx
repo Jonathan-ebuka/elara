@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { scrollToY } from "@/lib/scroll";
 
@@ -13,6 +14,7 @@ import { scrollToY } from "@/lib/scroll";
  */
 export function SectionPill() {
   const [name, setName] = useState("");
+  const pathname = usePathname();
 
   useEffect(() => {
     let frame = 0;
@@ -38,7 +40,8 @@ export function SectionPill() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+    // Re-read the sections after moving to another page.
+  }, [pathname]);
 
   const discover = () => {
     const current = window.scrollY;

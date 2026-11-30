@@ -4,8 +4,15 @@ import { useState } from "react";
 import type { Service } from "@/content/site";
 import { Eyebrow } from "./Eyebrow";
 import { LineIllustration } from "./LineIllustration";
+import { MoreLink } from "./MoreLink";
 
-type Props = { eyebrow: string; heading: string; services: readonly Service[] };
+type Props = {
+  eyebrow: string;
+  heading: string;
+  services: readonly Service[];
+  /** Link to the full menu page, shown under the list. */
+  moreHref?: string;
+};
 
 const number = (index: number) => `(${String(index + 1).padStart(2, "0")})`;
 
@@ -14,7 +21,7 @@ const number = (index: number) => `(${String(index + 1).padStart(2, "0")})`;
  * black and the rest grey; pointing at or tabbing to one selects it and shows
  * its description on the card beside the list.
  */
-export function MenuIndex({ eyebrow, heading, services }: Props) {
+export function MenuIndex({ eyebrow, heading, services, moreHref }: Props) {
   const [active, setActive] = useState(0);
   const service = services[active];
 
@@ -33,28 +40,35 @@ export function MenuIndex({ eyebrow, heading, services }: Props) {
       <h2 className="sr-only">{heading}</h2>
 
       <div className="mt-10 grid gap-12 md:grid-cols-12 md:gap-8">
-        <p className="text-[26px] leading-[1.18] font-semibold tracking-[-0.025em] md:col-span-8 md:text-[36px]">
-          {services.map((item, index) => (
-            <span key={item.name}>
-              <button
-                type="button"
-                onMouseEnter={() => setActive(index)}
-                onFocus={() => setActive(index)}
-                onClick={() => setActive(index)}
-                aria-pressed={index === active}
-                className={`text-left transition-colors duration-300 focus-visible:underline focus-visible:outline-none ${
-                  index === active ? "text-[#131313]" : "text-[#c4c4bf] hover:text-[#131313]"
-                }`}
-              >
-                {item.name}
-                <sup className="ml-0.5 align-super text-[0.38em] font-medium tracking-normal">
-                  {number(index)}
-                </sup>
-              </button>
-              {index < services.length - 1 && <span className="text-[#c4c4bf]"> / </span>}
-            </span>
-          ))}
-        </p>
+        <div className="md:col-span-8">
+          <p className="text-[26px] leading-[1.18] font-semibold tracking-[-0.025em] md:text-[36px]">
+            {services.map((item, index) => (
+              <span key={item.name}>
+                <button
+                  type="button"
+                  onMouseEnter={() => setActive(index)}
+                  onFocus={() => setActive(index)}
+                  onClick={() => setActive(index)}
+                  aria-pressed={index === active}
+                  className={`text-left transition-colors duration-300 focus-visible:underline focus-visible:outline-none ${
+                    index === active ? "text-[#131313]" : "text-[#c4c4bf] hover:text-[#131313]"
+                  }`}
+                >
+                  {item.name}
+                  <sup className="ml-0.5 align-super text-[0.38em] font-medium tracking-normal">
+                    {number(index)}
+                  </sup>
+                </button>
+                {index < services.length - 1 && <span className="text-[#c4c4bf]"> / </span>}
+              </span>
+            ))}
+          </p>
+          {moreHref && (
+            <div className="mt-12">
+              <MoreLink href={moreHref}>View the full menu</MoreLink>
+            </div>
+          )}
+        </div>
 
         <aside
           aria-live="polite"
