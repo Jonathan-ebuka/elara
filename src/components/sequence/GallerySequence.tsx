@@ -17,6 +17,8 @@ import { ZoomTransition, buildBackdropDrift, buildZoom } from "./ZoomTransition"
  */
 const GALLERY = 1.2;
 const ZOOM = 1;
+/** Scroll during which the hero slides up off the still gallery, in viewport heights. */
+const LEAD = 1;
 /** Scroll spent filling in the menu text, in viewport heights. */
 const MENU_SPAN = 2.4;
 
@@ -52,18 +54,24 @@ export function GallerySequence(props: Props) {
     const build = () => {
       ctx?.revert();
       ctx = gsap.context(() => {
-        const tl = gsap.timeline({
+        let tl = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
             trigger: stage,
             start: "top top",
-            end: () => `+=${stage.clientHeight * total}`,
+            end: () => `+=${stage.clientHeight * (LEAD + total)}`,
             pin: true,
             scrub: 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
+
+        // The sequence runs on its own timeline, placed after the lead-in, so
+        // nothing moves while the hero is still sliding away.
+        const master = tl;
+        tl = gsap.timeline({ defaults: { ease: "none" } });
+        master.add(tl, LEAD);
 
         buildGallery(tl, stage, { duration: GALLERY });
         buildZoom(tl, stage, { at: GALLERY, duration: ZOOM });
@@ -107,7 +115,8 @@ export function GallerySequence(props: Props) {
     <section
       id="gallery"
       aria-label={props.title}
-      className="relative bg-white"
+      // Starts behind the hero (one screen up), so the hero slides away over it.
+      className="relative -mt-[100svh] bg-white"
     >
       <div ref={stageRef} className="relative h-svh overflow-hidden bg-white">
         <Gallery title={props.title} images={props.images} />

@@ -195,7 +195,7 @@ export function HeroIntro({ title, words, images, intro, tiles }: Props) {
       ref={root}
       data-hero-intro
       data-state="pending"
-      className="relative h-svh min-h-[560px] overflow-hidden bg-[#0E0E0E] text-[#EDE9E3]"
+      className="relative z-10 h-svh min-h-[560px] overflow-hidden bg-[#0E0E0E] text-[#EDE9E3] shadow-[0_24px_60px_rgba(0,0,0,0.25)]"
     >
       <div data-stage className="absolute inset-0">
         <div data-window className="absolute inset-0 overflow-hidden">
