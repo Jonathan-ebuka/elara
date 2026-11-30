@@ -3,17 +3,19 @@ type Props = {
   href: string;
   /** Opens in a new tab (for external links such as booking). */
   external?: boolean;
-  /** Solid cream pill, or an outlined one for a secondary action. */
-  variant?: "solid" | "outline";
+  /** Solid or outlined; the `-dark` variants are for light backgrounds. */
+  variant?: "solid" | "outline" | "solid-dark" | "outline-dark";
   className?: string;
 };
 
 const STYLES = {
   solid: "bg-cream text-ink hover:bg-white",
   outline: "border border-cream/60 text-cream hover:bg-cream hover:text-ink",
+  "solid-dark": "bg-ink text-cream hover:bg-umber",
+  "outline-dark": "border border-ink text-ink hover:bg-ink hover:text-cream",
 };
 
-/** Rounded pill button, used on dark backgrounds. */
+/** Rounded pill button. */
 export function CtaPill({ label, href, external = false, variant = "solid", className = "" }: Props) {
   return (
     <a

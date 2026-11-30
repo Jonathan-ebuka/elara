@@ -234,6 +234,7 @@ export const visit = {
   eyebrow: "Visit",
   heading: "We’ve been waiting to welcome you",
   ctaLabel: "Message us on Instagram",
+  questions: "Have a question about a treatment or class? Reach out, we’re happy to help.",
   // Add street address, opening hours and phone here once confirmed.
   details: [{ label: "Location", value: "Lekki, Lagos, Nigeria" }] as {
     label: string;
