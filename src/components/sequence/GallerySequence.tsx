@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 import type { GalleryImage } from "@/content/site";
 import { REDUCED_MOTION, useMediaQuery } from "@/lib/useMediaQuery";
 import { Gallery, buildGallery } from "./Gallery";
-import { PinnedValues, buildValues } from "./PinnedValues";
+import { MenuReveal, buildMenuReveal } from "./MenuReveal";
 import { StaticSequence } from "./StaticSequence";
 import { ZoomTransition, buildBackdropDrift, buildZoom } from "./ZoomTransition";
 
@@ -17,24 +17,27 @@ import { ZoomTransition, buildBackdropDrift, buildZoom } from "./ZoomTransition"
  */
 const GALLERY = 1.2;
 const ZOOM = 1;
-const VALUE_STEP = 1;
+/** Scroll spent filling in the menu text, in viewport heights. */
+const MENU_SPAN = 2.4;
 
 type Props = {
   title: string;
   images: readonly GalleryImage[];
   focus: { src: string; alt: string };
   marker: { index: string; word: string };
-  values: readonly { title: string; text: string }[];
+  /** Services listed over the zoomed photo, and where the menu button goes. */
+  services: readonly { name: string }[];
+  menuHref: string;
 };
 
 /**
- * Floating gallery → zoom into one photo → pinned values over that photo.
+ * Floating gallery → zoom into one photo → the menu filling in over that photo.
  * With reduced motion, a plain static version is shown instead.
  */
 export function GallerySequence(props: Props) {
   const reduced = useMediaQuery(REDUCED_MOTION);
   const stageRef = useRef<HTMLDivElement>(null);
-  const { values } = props;
+  const { services } = props;
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -42,7 +45,7 @@ export function GallerySequence(props: Props) {
     gsap.registerPlugin(ScrollTrigger, SplitText);
 
     const valuesAt = GALLERY + ZOOM;
-    const total = valuesAt + values.length * VALUE_STEP;
+    const total = valuesAt + MENU_SPAN;
     let ctx: gsap.Context | undefined;
     let cancelled = false;
 
@@ -65,15 +68,8 @@ export function GallerySequence(props: Props) {
         buildGallery(tl, stage, { duration: GALLERY });
         buildZoom(tl, stage, { at: GALLERY, duration: ZOOM });
         buildBackdropDrift(tl, stage, { at: valuesAt, duration: total - valuesAt });
-        const undoSplit = buildValues(tl, stage, {
-          at: valuesAt,
-          step: VALUE_STEP,
-          horizontal: window.matchMedia("(min-width: 768px)").matches,
-        });
-        // Hold the last value on screen until the pin ends.
+        buildMenuReveal(tl, stage, { at: valuesAt, duration: MENU_SPAN });
         tl.set({}, {}, total);
-
-        return undoSplit;
       }, stage);
       ScrollTrigger.refresh();
     };
@@ -103,7 +99,7 @@ export function GallerySequence(props: Props) {
       window.removeEventListener("resize", onResize);
       ctx?.revert();
     };
-  }, [reduced, values.length]);
+  }, [reduced, services.length]);
 
   if (reduced) return <StaticSequence {...props} />;
 
@@ -116,7 +112,7 @@ export function GallerySequence(props: Props) {
       <div ref={stageRef} className="relative h-svh overflow-hidden bg-white">
         <Gallery title={props.title} images={props.images} />
         <ZoomTransition src={props.focus.src} alt={props.focus.alt} marker={props.marker} />
-        <PinnedValues values={values} />
+        <MenuReveal services={services} href={props.menuHref} />
       </div>
     </section>
   );

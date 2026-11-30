@@ -64,7 +64,7 @@ export const hero = {
 /** Site navigation. The header and the phone nav pick from these. */
 export const links = {
   about: { label: "About", href: "/about" },
-  gallery: { label: "Gallery", href: "/#gallery" },
+  gallery: { label: "Gallery", href: "/gallery" },
   menu: { label: "Menu", href: "/menu" },
 } as const;
 
@@ -220,7 +220,7 @@ export const gallerySequence = {
   /** The photo the camera flies into; it then stays as the backdrop for the values. */
   focus: { src: "/images/photos/therapist-silhouette.jpg", alt: "Therapist preparing towels in a softly backlit treatment room" },
   /** Labels on the hairline that appears over the zoomed image. */
-  marker: { index: "02", word: "Approach" },
+  marker: { index: "02", word: "Menu" },
 };
 
 /** The three steps of the pinned values section. Wording from the brand's About post. */
@@ -240,3 +240,26 @@ export const visit = {
     value: string;
   }[],
 };
+
+/**
+ * The Gallery page: every photo, in display order. `wide` photos span two
+ * columns in the grid.
+ */
+export const galleryPage: { src: string; alt: string; wide?: boolean }[] = [
+  { src: "/images/photos/meditation.jpg", alt: "A woman meditating on a mat facing tall windows and a tree", wide: true },
+  { src: "/images/photos/treatment-room.jpg", alt: "Treatment room with a plant and warm cove lighting" },
+  { src: "/images/photos/oil-pour.jpg", alt: "Warm oil poured onto the back during a massage" },
+  { src: "/images/photos/reformer-pose.jpg", alt: "Reformer pilates pose" },
+  { src: "/images/photos/pilates-class.jpg", alt: "Mat pilates class in warm afternoon light", wide: true },
+  { src: "/images/photos/candles-oil.jpg", alt: "Candles, a dropper bottle and a folded towel on a wooden tray" },
+  { src: "/images/photos/therapist-silhouette.jpg", alt: "Therapist preparing towels in a softly backlit treatment room" },
+  { src: "/images/photos/mats.jpg", alt: "Rolled exercise mats" },
+  { src: "/images/photos/yoga-light.jpg", alt: "A woman stretching on a mat in a sunlit room", wide: true },
+  { src: "/images/photos/arch-walk.jpg", alt: "Guest walking past an arched doorway" },
+  { src: "/images/photos/reformer-weights.jpg", alt: "Light hand weights on a reformer in the sun" },
+  { src: "/images/photos/ball-pose.jpg", alt: "Sculpt class leg lift with a small ball" },
+  { src: "/images/photos/step-class.jpg", alt: "Step class in silhouette against a warm glow", wide: true },
+  { src: "/images/photos/candle-room.jpg", alt: "Candlelit treatment room with rolled towels" },
+  { src: "/images/photos/steam-towel.jpg", alt: "Warm towel pressed on the back during a treatment" },
+  { src: "/images/photos/face-massage.jpg", alt: "Head massage on a treatment bed" },
+];

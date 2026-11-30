@@ -5,16 +5,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { GalleryImage } from "@/content/site";
+import { CtaPill } from "../CtaPill";
 
 type Props = {
   title: string;
   images: readonly GalleryImage[];
   focus: { src: string; alt: string };
-  values: readonly { title: string; text: string }[];
+  services: readonly { name: string }[];
+  menuHref: string;
 };
 
 /** Reduced-motion version of the gallery sequence: no pinning or parallax, just soft fades. */
-export function StaticSequence({ title, images, focus, values }: Props) {
+export function StaticSequence({ title, images, focus, services, menuHref }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -69,14 +71,12 @@ export function StaticSequence({ title, images, focus, values }: Props) {
         <Image src={focus.src} alt={focus.alt} fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative mx-auto grid max-w-6xl gap-14 px-5 py-28 sm:px-8">
-          {values.map((value) => (
-            <div key={value.title} data-fade className="grid gap-4 md:grid-cols-2">
-              <h3 className="text-[28px] leading-[1.05] font-semibold tracking-[-0.03em] md:text-[48px]">
-                {value.title}
-              </h3>
-              <p className="max-w-sm text-[13px] leading-[1.6] text-white/85">{value.text}</p>
-            </div>
-          ))}
+          <p data-fade className="text-[7.2vw] leading-[1.02] font-medium tracking-[-0.035em] uppercase md:text-[4.3vw]">
+            {services.map((service) => service.name).join(" / ")}
+          </p>
+          <div data-fade>
+            <CtaPill label="View the menu" href={menuHref} />
+          </div>
         </div>
       </section>
     </div>

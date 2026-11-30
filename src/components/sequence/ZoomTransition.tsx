@@ -45,11 +45,11 @@ export function ZoomTransition({ src, alt, marker }: Props) {
         className="pointer-events-none absolute inset-0 text-[12px] font-medium text-white/70 uppercase opacity-0"
         style={{ zIndex: 7 }}
       >
-        <div className="absolute inset-x-0 top-[43%] h-px bg-white/15" />
-        <span className="absolute top-[43%] left-5 -translate-y-[calc(100%+0.6rem)] sm:left-8">
+        <div className="absolute inset-x-0 top-[15%] h-px bg-white/15" />
+        <span className="absolute top-[15%] left-5 -translate-y-[calc(100%+0.6rem)] sm:left-8">
           {marker.index}
         </span>
-        <span className="absolute top-[43%] right-5 -translate-y-[calc(100%+0.6rem)] sm:right-8">
+        <span className="absolute top-[15%] right-5 -translate-y-[calc(100%+0.6rem)] sm:right-8">
           {marker.word}
         </span>
         <div className="absolute inset-y-0 right-[9vw] w-px bg-white/15" />

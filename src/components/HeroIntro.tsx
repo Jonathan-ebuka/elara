@@ -8,7 +8,6 @@ import Image from "next/image";
 import { type CSSProperties, useRef, useState } from "react";
 import { INTRO_PLAYED_KEY as PLAYED_KEY, markIntroPlayed } from "@/lib/intro";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
-import { CtaPill, WhatsAppIcon } from "./CtaPill";
 import { REDUCED_MOTION } from "@/lib/useMediaQuery";
 import {
   TILE_HEIGHT_EM,
@@ -27,14 +26,11 @@ const SLIDE_FADE = 1.8;
 type Props = {
   /** Headline, one entry per line. */
   title: readonly string[];
-  /** Second button next to the CTA (WhatsApp). */
-  chat: { label: string; href: string };
   /** Tiny labels shown left, centre and right while the photo opens. */
   words: readonly [string, string, string];
   /** Background photos, shown one after another; the intro opens on the first. */
   images: readonly { src: string; alt: string; position: string }[];
   intro: string;
-  cta: { label: string; href: string };
   /** Photos the title's letters turn into on hover, after the intro. */
   tiles: readonly string[];
 };
@@ -49,7 +45,7 @@ type Props = {
  * On repeat visits in the same session, or with reduced motion, it skips to
  * the final state with a short fade.
  */
-export function HeroIntro({ title, words, images, intro, cta, tiles, chat }: Props) {
+export function HeroIntro({ title, words, images, intro, tiles }: Props) {
   const root = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -181,8 +177,7 @@ export function HeroIntro({ title, words, images, intro, cta, tiles, chat }: Pro
           .fromTo(chrome, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.9)
           .fromTo(q("[data-scroll-label]"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 4.0)
           .set(introText, { opacity: 1 }, 4.0)
-          .fromTo(lines, { opacity: 0.15 }, { opacity: 1, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 4.0)
-          .fromTo(q("[data-intro-cta]"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.3);
+          .fromTo(lines, { opacity: 0.15 }, { opacity: 1, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 4.0);
         applyClip();
       });
 
@@ -284,10 +279,6 @@ export function HeroIntro({ title, words, images, intro, cta, tiles, chat }: Pro
             <p data-intro-text data-intro-hide className="max-w-[270px] text-[14px] leading-[1.5] md:text-right">
               {intro}
             </p>
-            <div data-intro-cta data-intro-hide className="flex flex-wrap gap-2.5 md:justify-end">
-              <CtaPill label={cta.label} href={cta.href} external />
-              <CtaPill label={chat.label} href={chat.href} external icon={<WhatsAppIcon />} />
-            </div>
           </div>
         </div>
       </div>

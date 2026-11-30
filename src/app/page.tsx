@@ -1,7 +1,7 @@
 import { HeroIntro } from "@/components/HeroIntro";
 import { VisitSection } from "@/components/VisitSection";
 import { GallerySequence } from "@/components/sequence/GallerySequence";
-import { book, gallerySequence, hero, values, whatsapp } from "@/content/site";
+import { gallerySequence, hero, links, services } from "@/content/site";
 
 export default function Home() {
   return (
@@ -12,9 +12,7 @@ export default function Home() {
           words={hero.words}
           images={hero.backgrounds}
           intro={hero.intro}
-          cta={{ label: book.cta, href: book.href }}
           tiles={hero.tiles}
-          chat={{ label: whatsapp.label, href: whatsapp.href }}
         />
 
         <GallerySequence
@@ -22,7 +20,8 @@ export default function Home() {
           images={gallerySequence.images}
           focus={gallerySequence.focus}
           marker={gallerySequence.marker}
-          values={values}
+          services={services}
+          menuHref={links.menu.href}
         />
 
         <VisitSection />
