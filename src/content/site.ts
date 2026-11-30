@@ -43,8 +43,15 @@ export const links = {
 /** Footer links, in order. */
 export const nav = [links.about, links.gallery, links.menu] as const;
 
-/** Bookings are taken by Instagram message. */
-export const book = { label: "Book", href: site.instagramUrl } as const;
+/**
+ * Online booking (Splice). Visits from the site are tagged
+ * utm_source=website so they can be told apart from Instagram in Splice.
+ */
+export const book = {
+  label: "Book",
+  cta: "Book now",
+  href: "https://book.withsplice.com/elarahaus/elara-haus?utm_source=website&utm_medium=referral",
+} as const;
 
 export const about = {
   eyebrow: "About us",
@@ -209,8 +216,7 @@ export const values = [
 export const visit = {
   eyebrow: "Visit",
   heading: "We’ve been waiting to welcome you",
-  // Booking method is assumed — confirm how clients should book.
-  text: "Find us in the heart of Lekki, Lagos. For bookings, class times and enquiries, message us on Instagram.",
+  text: "Find us in the heart of Lekki, Lagos. Book your visit online, or message us on Instagram with any questions about treatments and class times.",
   ctaLabel: "Message us on Instagram",
   // Add street address, opening hours and phone here once confirmed.
   details: [{ label: "Location", value: "Lekki, Lagos, Nigeria" }] as {

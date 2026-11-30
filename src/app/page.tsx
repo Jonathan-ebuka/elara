@@ -2,7 +2,7 @@ import { Hero } from "@/components/Hero";
 import { InvitationBand } from "@/components/InvitationBand";
 import { VisitSection } from "@/components/VisitSection";
 import { GallerySequence } from "@/components/sequence/GallerySequence";
-import { gallerySequence, hero, site, values, visit } from "@/content/site";
+import { book, gallerySequence, hero, site, values } from "@/content/site";
 
 export default function Home() {
   return (
@@ -11,7 +11,7 @@ export default function Home() {
         <Hero
           lines={hero.lines}
           tiles={hero.tiles}
-          cta={{ label: visit.ctaLabel, href: site.instagramUrl }}
+          cta={{ label: book.cta, href: book.href }}
           note={`${site.tagline} ${site.location}.`}
         />
 

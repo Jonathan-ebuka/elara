@@ -1,4 +1,4 @@
-import { site, visit } from "@/content/site";
+import { book, site, visit } from "@/content/site";
 import { Section } from "./Section";
 
 /** Closing section on every page: where to find the Haus and how to get in touch. */
@@ -8,14 +8,24 @@ export function VisitSection() {
       <div className="grid gap-10 md:grid-cols-2">
         <div>
           <p className="max-w-md text-lg leading-relaxed text-umber">{visit.text}</p>
-          <a
-            href={site.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-block rounded-full bg-ink px-8 py-4 text-xs font-medium tracking-[0.06em] text-cream uppercase transition-colors hover:bg-umber"
-          >
-            {visit.ctaLabel}
-          </a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={book.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full bg-ink px-8 py-4 text-xs font-medium tracking-[0.06em] text-cream uppercase transition-colors hover:bg-umber"
+            >
+              {book.cta}
+            </a>
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-full border border-ink px-8 py-4 text-xs font-medium tracking-[0.06em] uppercase transition-colors hover:bg-ink hover:text-cream"
+            >
+              {visit.ctaLabel}
+            </a>
+          </div>
         </div>
         {visit.details.length > 0 && (
           <dl className="space-y-5">
