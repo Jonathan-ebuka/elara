@@ -92,7 +92,7 @@ export function CaseHero({ tag, title, image }: Props) {
       >
         <p
           data-hero-tag
-          className="mb-4 inline-block border border-current px-1.5 py-1 text-[12px] leading-none font-medium tracking-[0.06em] uppercase opacity-0"
+          className="mb-4 inline-block text-[12px] leading-none font-medium tracking-[0.06em] uppercase opacity-0"
         >
           {tag}
         </p>

@@ -21,7 +21,7 @@ type Props = {
  * its photo on the right. The whole section is one link; clicking it wipes
  * the colour panel across the screen before navigating.
  */
-export function NextProject({ tag, title, color, image, href, footer }: Props) {
+export function NextProject({ title, color, image, href, footer }: Props) {
   const root = useRef<HTMLAnchorElement>(null);
   const wipe = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -69,7 +69,7 @@ export function NextProject({ tag, title, color, image, href, footer }: Props) {
 
   return (
     <>
-      <div aria-hidden className="h-[15vh] bg-[#0B0B0B]" />
+      <div aria-hidden className="h-[6vh] bg-[#0B0B0B]" />
       <a
         ref={root}
         href={href}
@@ -77,8 +77,7 @@ export function NextProject({ tag, title, color, image, href, footer }: Props) {
         onClick={onClick}
         className="group relative grid min-h-svh grid-rows-[1fr_auto] text-[#F2F2F2] md:h-svh md:grid-cols-2 md:grid-rows-1"
       >
-        <div data-next-panel className="relative flex min-h-[60svh] flex-col justify-between p-4 pt-20 md:p-6 md:pt-20" style={{ background: color }}>
-          <p className="self-start border border-current px-1.5 py-1 text-[12px] leading-none font-medium tracking-[0.06em] uppercase">{tag}</p>
+        <div data-next-panel className="relative flex min-h-[45svh] flex-col justify-end p-4 pb-12 md:p-6 md:pb-14" style={{ background: color }}>
           <h2 className="text-[12vw] leading-[0.9] font-bold tracking-[-0.045em] uppercase transition-transform duration-500 ease-out group-hover:translate-x-2 md:text-[5.5vw]">
             {title.map((line) => (
               <span key={line} className="block overflow-hidden">
