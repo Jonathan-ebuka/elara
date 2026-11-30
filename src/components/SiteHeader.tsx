@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { book, links, site } from "@/content/site";
+import { book, links } from "@/content/site";
+import { Logo as LogoMark } from "./Brand";
 
 type Item = { label: string; href: string };
 
@@ -23,8 +24,8 @@ function NavLink({ item, pathname, className = "" }: { item: Item; pathname: str
 
 function Logo({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`pointer-events-auto font-bold tracking-[0.02em] uppercase ${className}`}>
-      {site.name}
+    <Link href="/" className={`pointer-events-auto ${className}`}>
+      <LogoMark className="h-[18px]" />
     </Link>
   );
 }

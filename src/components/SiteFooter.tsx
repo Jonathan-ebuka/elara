@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { nav, site } from "@/content/site";
-import { Wordmark } from "./Wordmark";
+import { Logo } from "./Brand";
 
 export function SiteFooter() {
   return (
     <footer className="bg-ink px-5 pt-12 pb-24 text-cream sm:px-8 md:pb-12">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
         <Link href="/" aria-label={`${site.name} home`}>
-          <Wordmark />
+          <Logo className="h-6" />
         </Link>
         <nav aria-label="Footer" className="flex gap-6 text-sm text-sand">
           {nav.map((item) => (

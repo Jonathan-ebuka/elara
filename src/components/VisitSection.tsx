@@ -1,6 +1,6 @@
 import { book, site, visit } from "@/content/site";
 import { Eyebrow } from "./Eyebrow";
-import { Monogram } from "./Monogram";
+import { Monogram } from "./Brand";
 
 /**
  * Closing section on every page, split 50/50: the heading and location on the
@@ -23,7 +23,7 @@ export function VisitSection() {
         </div>
 
         <div className="flex min-h-[420px] flex-col justify-between gap-10 rounded-[10px] bg-umber p-6 text-cream sm:p-8">
-          <Monogram size={32} className="brightness-0 invert" />
+          <Monogram className="w-8" />
           <p className="text-3xl leading-[1] font-bold tracking-[-0.035em] uppercase lg:text-4xl">
             {site.invitation}
           </p>

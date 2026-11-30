@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Image from "next/image";
 import { type CSSProperties, useRef, useState } from "react";
+import { INTRO_PLAYED_KEY as PLAYED_KEY, markIntroPlayed } from "@/lib/intro";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { REDUCED_MOTION } from "@/lib/useMediaQuery";
 import {
@@ -18,8 +19,6 @@ import {
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-/** Set once the intro has played, so it only plays once per browser session. */
-const PLAYED_KEY = "elara:intro-played";
 /** Side margin of the title, in px. */
 const TITLE_MARGIN = 16;
 /** Background slideshow: seconds each photo is shown, and the crossfade length. */
@@ -103,9 +102,7 @@ export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
         });
         gsap.set(chrome, { clearProps: "opacity,transform" });
         unlockScroll();
-        try {
-          sessionStorage.setItem(PLAYED_KEY, "1");
-        } catch {}
+        markIntroPlayed();
         setDone(true);
         ScrollTrigger.refresh();
         startSlideshow();
