@@ -1,4 +1,5 @@
 import { HeroIntro } from "@/components/HeroIntro";
+import { ScrollCue } from "@/components/ScrollCue";
 import { VisitSection } from "@/components/VisitSection";
 import { GallerySequence } from "@/components/sequence/GallerySequence";
 import { book, gallerySequence, hero, links, services } from "@/content/site";
@@ -28,6 +29,7 @@ export default function Home() {
 
         <VisitSection />
       </main>
+      <ScrollCue />
     </>
   );
 }
