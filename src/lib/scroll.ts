@@ -12,3 +12,14 @@ export function jumpToY(y: number) {
   if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
   else window.scrollTo({ top: y, behavior: "instant" });
 }
+
+/** Freeze page scrolling (used while the home intro plays). */
+export function lockScroll() {
+  lenis?.stop();
+  document.documentElement.style.overflow = "hidden";
+}
+
+export function unlockScroll() {
+  document.documentElement.style.overflow = "";
+  lenis?.start();
+}

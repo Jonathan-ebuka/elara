@@ -20,7 +20,11 @@ export const site = {
  * changes which picture that letter reveals. Any 7–8 square-ish photos work.
  */
 export const hero = {
-  lines: ["A little more room", "for yourself"],
+  /** Brand name in the intro title: one line per entry on phones, one row on desktop. */
+  title: ["Elara", "Haus"],
+  /** Tiny labels shown while the photo opens. */
+  words: ["Aesthetics", "Wellness", "Movement"],
+  intro: "A little more room for yourself. Aesthetics, beauty, movement and wellness in Lekki, Lagos.",
   background: {
     src: "/images/photos/yoga-light.jpg",
     alt: "A woman stretching on a mat in a sunlit room with plant shadows on the wall",

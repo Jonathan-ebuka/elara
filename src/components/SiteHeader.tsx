@@ -41,7 +41,7 @@ export function SiteHeader() {
   const pathname = usePathname();
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 text-[13px] font-medium text-white mix-blend-difference">
+    <header data-site-chrome className="pointer-events-none fixed inset-x-0 top-0 z-50 text-[13px] font-medium text-white mix-blend-difference">
       <nav
         aria-label="Primary"
         className="flex h-16 items-center justify-between gap-6 px-5 sm:px-8 md:grid md:grid-cols-[1fr_auto_1fr]"

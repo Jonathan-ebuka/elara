@@ -1,23 +1,16 @@
 "use client";
 
-import Image from "next/image";
-import { type CSSProperties, useEffect, useRef, useSyncExternalStore } from "react";
+// Letters that turn into image tiles under the cursor: the markup
+// (<TileLetters>) and the pointer-driven animation (useLetterTiles).
 
-type Props = {
-  /** Headline lines, top to bottom. The first is white, the rest softer. */
-  lines: readonly string[];
-  /** Image pool. Each character gets `tiles[index % tiles.length]`. */
-  tiles: readonly string[];
-  /** Full-bleed photo behind the hero. `position` is the CSS object-position focal point. */
-  background: { src: string; alt: string; position: string };
-  note: string;
-};
+import Image from "next/image";
+import { Fragment, type ReactNode, type RefObject, useEffect, useSyncExternalStore } from "react";
 
 /** How many letters turn into tiles at once. */
 const GROUP_SIZE = 3;
 /** Every tile is the same size, in em of the headline font. */
-const TILE_WIDTH_EM = 0.66;
-const TILE_HEIGHT_EM = 0.9;
+export const TILE_WIDTH_EM = 0.66;
+export const TILE_HEIGHT_EM = 0.9;
 /** Space between neighbouring tiles in the row, in em. */
 const TILE_GAP_EM = 0.06;
 /**
@@ -41,7 +34,7 @@ function subscribeToEffectQuery(onChange: () => void) {
 }
 
 /** True only for a mouse-like pointer with motion allowed; false on the server. */
-function useEffectEnabled() {
+export function useTileEffectEnabled() {
   return useSyncExternalStore(
     subscribeToEffectQuery,
     () => window.matchMedia(EFFECT_QUERY).matches,
@@ -131,13 +124,20 @@ function paint(char: Char, fontSize: number) {
   char.shadow.style.opacity = String(e);
 }
 
-export function Hero({ lines, tiles, background, note }: Props) {
-  const enabled = useEffectEnabled();
-  const heroRef = useRef<HTMLElement>(null);
-  const headingRef = useRef<HTMLHeadingElement>(null);
+/**
+ * Drives the tile effect for the letters inside `headingRef`, listening for
+ * the pointer anywhere inside `hoverRef`. Runs only when `active` is true and
+ * the device has a fine pointer with motion allowed.
+ */
+export function useLetterTiles(
+  hoverRef: RefObject<HTMLElement | null>,
+  headingRef: RefObject<HTMLElement | null>,
+  active: boolean,
+) {
+  const enabled = useTileEffectEnabled() && active;
 
   useEffect(() => {
-    const hero = heroRef.current;
+    const hero = hoverRef.current;
     const heading = headingRef.current;
     if (!enabled || !hero || !heading) return;
 
@@ -314,90 +314,78 @@ export function Hero({ lines, tiles, background, note }: Props) {
         paint(char, fontSize);
       }
     };
-  }, [enabled, lines, tiles]);
+  }, [enabled, hoverRef, headingRef]);
+}
 
+/**
+ * One span per character, each holding its glyph and (when `withTiles`) a
+ * hidden image tile. Lines are separated by `separator`.
+ */
+export function TileLetters({
+  lines,
+  tiles,
+  withTiles,
+  lineClassName,
+  separator = null,
+}: {
+  lines: readonly string[];
+  tiles: readonly string[];
+  withTiles: boolean;
+  lineClassName: (lineIndex: number) => string;
+  separator?: ReactNode;
+}) {
   let charIndex = 0;
-
+  const enabled = withTiles;
   return (
-    <section
-      ref={heroRef}
-      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-[#2b2622] px-5 pt-16 pb-24 text-white sm:px-8 md:pb-10"
-    >
-      <Image
-        src={background.src}
-        alt={background.alt}
-        fill
-        sizes="100vw"
-        loading="eager"
-        fetchPriority="high"
-        className="-z-10 object-cover"
-        style={{ objectPosition: background.position }}
-      />
-      {/* Soft fades at the top and bottom: the bottom one keeps the headline
-          legible, and the top one gives the blend-mode header a dark backdrop
-          so it renders crisp white over the photo. */}
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/45 to-transparent" />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/65 via-black/15 via-45% to-transparent"
-      />
-
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
-        <h1
-          ref={headingRef}
-          aria-label={lines.join(" ")}
-          style={{ "--tile-w": `${TILE_WIDTH_EM}em`, "--tile-h": `${TILE_HEIGHT_EM}em` } as CSSProperties}
-          className="text-[8vw] leading-[0.95] font-bold tracking-[-0.035em] uppercase select-none md:text-[5vw]"
-        >
+    <>
           {lines.map((line, lineIndex) => (
-            <span
-              key={line}
-              data-line
-              aria-hidden
-              className={`block whitespace-pre ${lineIndex === 0 ? "text-white" : "text-white/60"}`}
-            >
-              {Array.from(line, (character) => {
-                const index = charIndex++;
-                if (character === " ") {
-                  return (
-                    <span key={index} className="inline-block">
-                      {" "}
-                    </span>
-                  );
-                }
-                return (
-                  <span key={index} data-char className="relative inline-block">
-                    <span data-glyph className="inline-block will-change-[transform,opacity,filter]">
-                      {character}
-                    </span>
-                    {enabled && (
-                      <span
-                        data-tile
-                        className="pointer-events-none absolute top-1/2 left-1/2 block h-[var(--tile-h)] w-[var(--tile-w)] [transform:translate(-50%,-50%)_scale(0)] opacity-0 will-change-[transform,opacity,filter]"
-                      >
-                        <span
-                          data-shadow
-                          className="absolute inset-0 rounded-[7px] opacity-0 shadow-[0_10px_28px_rgba(0,0,0,0.16)]"
-                        />
-                        <Image
-                          src={tiles[index % tiles.length]}
-                          alt=""
-                          fill
-                          sizes="(min-width: 768px) 8vw, 10vw"
-                          loading="eager"
-                          draggable={false}
-                          className="rounded-[7px] object-cover"
-                        />
-                      </span>
-                    )}
+        <Fragment key={line}>
+          {lineIndex > 0 && separator}
+        <span
+          data-line
+          aria-hidden
+          className={`whitespace-pre ${lineClassName(lineIndex)}`}
+        >
+          {Array.from(line, (character) => {
+            const index = charIndex++;
+            if (character === " ") {
+              return (
+                <span key={index} className="inline-block">
+                  {" "}
+                </span>
+              );
+            }
+            return (
+              <span key={index} data-char className="relative inline-block">
+                <span data-glyph className="inline-block will-change-[transform,opacity,filter]">
+                  {character}
+                </span>
+                {enabled && (
+                  <span
+                    data-tile
+                    className="pointer-events-none absolute top-1/2 left-1/2 block h-[var(--tile-h)] w-[var(--tile-w)] [transform:translate(-50%,-50%)_scale(0)] opacity-0 will-change-[transform,opacity,filter]"
+                  >
+                    <span
+                      data-shadow
+                      className="absolute inset-0 rounded-[7px] opacity-0 shadow-[0_10px_28px_rgba(0,0,0,0.16)]"
+                    />
+                    <Image
+                      src={tiles[index % tiles.length]}
+                      alt=""
+                      fill
+                      sizes="(min-width: 768px) 8vw, 10vw"
+                      loading="eager"
+                      draggable={false}
+                      className="rounded-[7px] object-cover"
+                    />
                   </span>
-                );
-              })}
-            </span>
-          ))}
-        </h1>
-        <p className="max-w-sm text-sm leading-relaxed text-white/80 md:pb-1 md:text-right">{note}</p>
-      </div>
-    </section>
+                )}
+              </span>
+            );
+          })}
+        </span>
+        </Fragment>
+      ))}
+    </>
   );
 }

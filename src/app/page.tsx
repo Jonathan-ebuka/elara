@@ -1,17 +1,19 @@
-import { Hero } from "@/components/Hero";
+import { HeroIntro } from "@/components/HeroIntro";
 import { VisitSection } from "@/components/VisitSection";
 import { GallerySequence } from "@/components/sequence/GallerySequence";
-import { gallerySequence, hero, site, values } from "@/content/site";
+import { book, gallerySequence, hero, values } from "@/content/site";
 
 export default function Home() {
   return (
     <>
       <main id="top" className="flex-1">
-        <Hero
-          lines={hero.lines}
+        <HeroIntro
+          title={hero.title}
+          words={hero.words}
+          image={hero.background}
+          intro={hero.intro}
+          cta={{ label: book.cta, href: book.href }}
           tiles={hero.tiles}
-          background={hero.background}
-          note={`Aesthetics, beauty, movement and wellness. ${site.location}.`}
         />
 
         <GallerySequence

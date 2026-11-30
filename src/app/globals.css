@@ -31,3 +31,19 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Home intro: starting state until its timeline takes over (see HeroIntro). */
+[data-hero-intro][data-state="pending"] [data-window] {
+  clip-path: inset(50% 50% 50% 50%);
+}
+[data-hero-intro][data-state="pending"] [data-media] {
+  transform: scale(1.2);
+  filter: brightness(0.5);
+}
+[data-hero-intro][data-state="pending"] [data-char],
+[data-hero-intro][data-state="pending"] [data-intro-hide] {
+  opacity: 0;
+}
+body:has([data-hero-intro][data-state="pending"]) [data-site-chrome] {
+  opacity: 0;
+}

@@ -14,7 +14,7 @@ export function MobileNav() {
 
   return (
     <nav aria-label="Pages" className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 md:hidden">
-      <div className="flex items-center gap-1 rounded-full bg-[#131313] p-1.5 pl-2 text-[13px] font-medium whitespace-nowrap text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)]">
+      <div data-site-chrome className="flex items-center gap-1 rounded-full bg-[#131313] p-1.5 pl-2 text-[13px] font-medium whitespace-nowrap text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)]">
         {[links.about, links.menu].map((item) => {
           const current = item.href === pathname;
           return (
