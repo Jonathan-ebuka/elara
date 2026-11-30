@@ -19,15 +19,15 @@ import {
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 
-/** Side margin of the title, in px. */
-const TITLE_MARGIN = 16;
 /** Background slideshow: seconds each photo is shown, and the crossfade length. */
 const SLIDE_HOLD = 6;
 const SLIDE_FADE = 1.8;
 
 type Props = {
-  /** Brand name; each entry is one line on phones, one row on desktop. */
+  /** Headline, one entry per line. */
   title: readonly string[];
+  /** Small brand handle shown above the headline. */
+  handle: { label: string; href: string };
   /** Tiny labels shown left, centre and right while the photo opens. */
   words: readonly [string, string, string];
   /** Background photos, shown one after another; the intro opens on the first. */
@@ -48,7 +48,7 @@ type Props = {
  * On repeat visits in the same session, or with reduced motion, it skips to
  * the final state with a short fade.
  */
-export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
+export function HeroIntro({ title, words, images, intro, cta, tiles, handle }: Props) {
   const root = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -59,7 +59,6 @@ export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
   useGSAP(
     (_context, contextSafe) => {
       const el = root.current!;
-      const heading = titleRef.current!;
       const q = gsap.utils.selector(el);
       const stage = q("[data-stage]")[0];
       const windowEl = q("[data-window]")[0];
@@ -67,19 +66,6 @@ export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
       const chrome = document.querySelectorAll("[data-site-chrome]");
       const isDesktop = () => window.matchMedia("(min-width: 768px)").matches;
 
-      // Desktop: size the title so the brand name spans the full width.
-      const fitTitle = () => {
-        const inner = heading.querySelector<HTMLElement>("[data-title-inner]")!;
-        if (!isDesktop()) {
-          heading.style.fontSize = "";
-          return;
-        }
-        heading.style.fontSize = "100px";
-        const width = inner.getBoundingClientRect().width;
-        heading.style.fontSize = `${(100 * (el.clientWidth - TITLE_MARGIN * 2)) / width}px`;
-      };
-      const onResize = () => fitTitle();
-      window.addEventListener("resize", onResize);
 
       let played = false;
       try {
@@ -133,8 +119,6 @@ export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
       });
 
       const run = contextSafe!(() => {
-        fitTitle();
-
         if (skip) {
           gsap.set(stage, { opacity: 0 });
           el.dataset.state = "done";
@@ -189,6 +173,7 @@ export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
           .to(wordEls, { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.1)
 
           // 5. Title: a soft wave of brightness, left to right.
+          .fromTo(q("[data-handle]"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.4)
           .fromTo(chars, { opacity: 0 }, { opacity: 0.4, duration: 0.15, stagger: 0.02, ease: "none" }, 3.5)
           .to(chars, { opacity: 1, duration: 0.3, stagger: 0.02, ease: "power1.out" }, 3.62)
 
@@ -204,7 +189,6 @@ export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
       Promise.all([loaded, document.fonts.ready]).then(() => run());
 
       return () => {
-        window.removeEventListener("resize", onResize);
         unlockScroll();
       };
     },
@@ -270,20 +254,29 @@ export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
           </span>
         </div>
 
-        <div className="absolute inset-x-4 top-1/2 -translate-y-1/2">
+        <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-center gap-5 md:gap-7">
+          <a
+            data-handle
+            data-intro-hide
+            href={handle.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[12px] font-medium tracking-[0.08em] transition-opacity hover:opacity-70 md:text-[13px]"
+          >
+            {handle.label}
+          </a>
           <h1
             ref={titleRef}
             aria-label={title.join(" ")}
             style={{ "--tile-w": `${TILE_WIDTH_EM}em`, "--tile-h": `${TILE_HEIGHT_EM}em` } as CSSProperties}
-            className="text-center text-[18vw] leading-[0.9] font-medium tracking-[-0.04em] uppercase select-none md:text-[12vw] md:whitespace-nowrap"
+            className="text-center text-[9vw] leading-[0.95] font-medium tracking-[-0.04em] uppercase select-none md:text-[6.5vw]"
           >
             <span data-title-inner className="inline-block">
               <TileLetters
                 lines={title}
                 tiles={tiles}
                 withTiles={tileCapable}
-                lineClassName={() => "block md:inline-block"}
-                separator={<span aria-hidden className="hidden md:inline-block">&nbsp;</span>}
+                lineClassName={(line) => `block ${line > 0 ? "text-[#EDE9E3]/70" : ""}`}
               />
             </span>
           </h1>

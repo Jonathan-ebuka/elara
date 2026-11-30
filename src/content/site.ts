@@ -20,11 +20,11 @@ export const site = {
  * changes which picture that letter reveals. Any 7–8 square-ish photos work.
  */
 export const hero = {
-  /** Brand name in the intro title: one line per entry on phones, one row on desktop. */
-  title: ["Elara", "Haus"],
+  /** Hero headline, one entry per line. */
+  title: ["A little more room", "for yourself"],
   /** Tiny labels shown while the photo opens. */
   words: ["Aesthetics", "Wellness", "Movement"],
-  intro: "A little more room for yourself. Aesthetics, beauty, movement and wellness in Lekki, Lagos.",
+  intro: "Aesthetics, beauty, movement and wellness in the heart of Lekki, Lagos.",
   /**
    * Hero background slideshow, in order. The intro opens on the first one.
    * `position` is the focal point kept in frame when the photo is cropped,

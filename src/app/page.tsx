@@ -1,7 +1,7 @@
 import { HeroIntro } from "@/components/HeroIntro";
 import { VisitSection } from "@/components/VisitSection";
 import { GallerySequence } from "@/components/sequence/GallerySequence";
-import { book, gallerySequence, hero, values } from "@/content/site";
+import { book, gallerySequence, hero, site, values } from "@/content/site";
 
 export default function Home() {
   return (
@@ -14,6 +14,7 @@ export default function Home() {
           intro={hero.intro}
           cta={{ label: book.cta, href: book.href }}
           tiles={hero.tiles}
+          handle={{ label: site.handle, href: site.instagramUrl }}
         />
 
         <GallerySequence
