@@ -24,12 +24,12 @@ export default function Home() {
               {about.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-              <p className="pt-2 font-serif text-2xl italic text-ink">{about.closing}</p>
+              <p className="pt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">{about.closing}</p>
             </div>
             <dl className="space-y-6">
               {about.values.map((value) => (
                 <div key={value.title} className="border-t border-sand pt-5">
-                  <dt className="font-serif text-2xl">{value.title}</dt>
+                  <dt className="text-xl font-bold tracking-[-0.01em] uppercase">{value.title}</dt>
                   <dd className="mt-1 text-umber">{value.text}</dd>
                 </div>
               ))}
@@ -38,14 +38,14 @@ export default function Home() {
         </Section>
 
         <Section id="menu" eyebrow={menu.eyebrow} heading={menu.heading}>
-          <p className="-mt-6 mb-12 font-serif text-2xl italic text-umber">{menu.intro}</p>
+          <p className="-mt-4 mb-12 text-xl font-medium tracking-[-0.01em] text-umber">{menu.intro}</p>
           <ul className="grid gap-x-12 md:grid-cols-2">
             {services.map((service) => (
               <li key={service.name} className="border-t border-sand py-7">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="font-serif text-3xl">{service.name}</h3>
+                  <h3 className="text-2xl font-bold tracking-[-0.02em] uppercase">{service.name}</h3>
                   {(service.duration || service.price) && (
-                    <p className="shrink-0 text-sm uppercase tracking-[0.15em] text-clay">
+                    <p className="shrink-0 text-sm font-medium tracking-[0.04em] text-clay uppercase">
                       {[service.duration, service.price].filter(Boolean).join(" · ")}
                     </p>
                   )}
@@ -57,9 +57,9 @@ export default function Home() {
         </Section>
 
         <section className="bg-umber px-5 py-20 text-center text-cream sm:px-8 sm:py-24">
-          <div className="mx-auto flex max-w-3xl flex-col items-center">
+          <div className="mx-auto flex max-w-5xl flex-col items-center">
             <Monogram size={36} className="brightness-0 invert" />
-            <p className="mt-8 font-serif text-3xl italic leading-snug sm:text-4xl">
+            <p className="mt-8 text-4xl leading-[0.95] font-bold tracking-[-0.035em] uppercase sm:text-6xl">
               {site.invitation}
             </p>
           </div>
@@ -77,7 +77,7 @@ export default function Home() {
                 href={site.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-block rounded-full bg-ink px-8 py-4 text-xs uppercase tracking-[0.2em] text-cream transition-colors hover:bg-umber"
+                className="mt-8 inline-block rounded-full bg-ink px-8 py-4 text-xs font-medium tracking-[0.06em] text-cream uppercase transition-colors hover:bg-umber"
               >
                 {visit.ctaLabel}
               </a>
@@ -86,7 +86,7 @@ export default function Home() {
               <dl className="space-y-5">
                 {visit.details.map((detail) => (
                   <div key={detail.label} className="border-t border-sand pt-4">
-                    <dt className="text-xs uppercase tracking-[0.25em] text-clay">{detail.label}</dt>
+                    <dt className="text-xs font-medium tracking-[0.06em] text-clay uppercase">{detail.label}</dt>
                     <dd className="mt-1 text-lg">{detail.value}</dd>
                   </div>
                 ))}
@@ -99,12 +99,12 @@ export default function Home() {
       <footer className="bg-ink px-5 py-12 text-cream sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
           <Wordmark />
-          <p className="text-sm tracking-[0.15em] text-sand">{site.location}</p>
+          <p className="text-sm tracking-[0.02em] text-sand">{site.location}</p>
           <a
             href={site.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm tracking-[0.15em] text-sand transition-colors hover:text-cream"
+            className="text-sm tracking-[0.02em] text-sand transition-colors hover:text-cream"
           >
             Instagram {site.handle}
           </a>

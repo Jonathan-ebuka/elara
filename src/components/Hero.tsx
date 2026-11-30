@@ -12,8 +12,13 @@ type Props = {
   note: string;
 };
 
-/** How far outside a letter's box the cursor still counts as on it, in em. */
-const REACH_EM = 0.2;
+/**
+ * Letters within this many letter-widths of the cursor turn fully into tiles
+ * (so 2–3 at once, depending on where the cursor sits inside a letter)...
+ */
+const FULL_SPAN = 1.15;
+/** ...and the next ones out fade to a smaller tile until this distance. */
+const FADE_SPAN = 2.6;
 /** Fraction of the remaining distance covered per 60fps frame (~230ms to settle). */
 const EASE = 0.18;
 const MAX_SCALE = 1.05;
@@ -38,6 +43,10 @@ function useEffectEnabled() {
 }
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+const smoothstep = (edge0: number, edge1: number, x: number) => {
+  const t = clamp01((x - edge0) / (edge1 - edge0));
+  return t * t * (3 - 2 * t);
+};
 
 type Char = {
   slot: HTMLElement;
@@ -50,6 +59,9 @@ type Char = {
   /** Half the character box's width and height. */
   halfWidth: number;
   halfHeight: number;
+  /** Which headline line it sits on, and its position among that line's letters. */
+  line: number;
+  order: number;
   /** Eased influence, 0 (plain letter) to 1 (fully a tile). */
   value: number;
 };
@@ -84,9 +96,9 @@ export function Hero({ lines, tiles, cta, note }: Props) {
     const heading = headingRef.current;
     if (!enabled || !hero || !heading) return;
 
-    const chars: Char[] = Array.from(
-      heading.querySelectorAll<HTMLElement>("[data-char]"),
-      (slot) => ({
+    const lineEls = Array.from(heading.querySelectorAll<HTMLElement>("[data-line]"));
+    const chars: Char[] = lineEls.flatMap((lineEl, line) =>
+      Array.from(lineEl.querySelectorAll<HTMLElement>("[data-char]"), (slot, order) => ({
         slot,
         glyph: slot.querySelector<HTMLElement>("[data-glyph]")!,
         tile: slot.querySelector<HTMLElement>("[data-tile]")!,
@@ -95,17 +107,20 @@ export function Hero({ lines, tiles, cta, note }: Props) {
         y: 0,
         halfWidth: 0,
         halfHeight: 0,
+        line,
+        order,
         value: 0,
-      }),
+      })),
     );
+    const byLine = lineEls.map((_, line) => chars.filter((char) => char.line === line));
+    /** Each line's text box in page coordinates: first letter to last, glyph top to bottom. */
+    const lineBoxes = byLine.map(() => ({ left: 0, right: 0, top: 0, bottom: 0 }));
 
-    let reach = 0;
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
     let lastTime = 0;
 
     const measure = () => {
-      reach = parseFloat(getComputedStyle(heading).fontSize) * REACH_EM;
       for (const char of chars) {
         const rect = char.slot.getBoundingClientRect();
         char.halfWidth = rect.width / 2;
@@ -113,6 +128,16 @@ export function Hero({ lines, tiles, cta, note }: Props) {
         char.x = rect.left + char.halfWidth + window.scrollX;
         char.y = rect.top + char.halfHeight + window.scrollY;
       }
+      byLine.forEach((lineChars, line) => {
+        const first = lineChars[0];
+        const last = lineChars[lineChars.length - 1];
+        lineBoxes[line] = {
+          left: first.x - first.halfWidth,
+          right: last.x + last.halfWidth,
+          top: first.y - first.halfHeight,
+          bottom: first.y + first.halfHeight,
+        };
+      });
     };
 
     const tick = (time: number) => {
@@ -121,26 +146,39 @@ export function Hero({ lines, tiles, cta, note }: Props) {
       lastTime = time;
       const k = 1 - Math.pow(1 - EASE, dt / (1000 / 60));
 
-      // Exactly one letter is taken at a time: the one whose box is nearest
-      // the cursor. The easing below leaves the previous letters shrinking
-      // behind it, so they turn one after the other as the cursor travels.
-      let active: Char | null = null;
+      // Only react while the cursor is on a line of text, not merely near it.
+      // Find the cursor's position along that line in letter units (e.g. 4.3
+      // means 30% of the way across the 5th letter); letters close to it turn
+      // into tiles, so a small group travels along the word with the cursor
+      // and easing leaves the previous letters shrinking behind it.
+      let activeLine = -1;
+      let position = 0;
       if (pointer) {
-        let nearest = reach;
-        for (const char of chars) {
-          const dx = Math.max(0, Math.abs(pointer.x - char.x) - char.halfWidth);
-          const dy = Math.max(0, Math.abs(pointer.y - char.y) - char.halfHeight);
-          const distance = Math.hypot(dx, dy);
-          if (distance < nearest) {
-            nearest = distance;
-            active = char;
+        activeLine = lineBoxes.findIndex(
+          (box) =>
+            pointer!.x >= box.left &&
+            pointer!.x <= box.right &&
+            pointer!.y >= box.top &&
+            pointer!.y <= box.bottom,
+        );
+        if (activeLine !== -1) {
+          let nearest = Infinity;
+          for (const char of byLine[activeLine]) {
+            const offset = (pointer.x - char.x) / (char.halfWidth * 2);
+            if (Math.abs(offset) < Math.abs(nearest)) {
+              nearest = offset;
+              position = char.order + offset;
+            }
           }
         }
       }
 
       let moving = false;
       for (const char of chars) {
-        const target = char === active ? 1 : 0;
+        const target =
+          char.line === activeLine
+            ? 1 - smoothstep(FULL_SPAN, FADE_SPAN, Math.abs(char.order - position))
+            : 0;
         if (char.value === target) continue;
         const next = char.value + (target - char.value) * k;
         if (Math.abs(target - next) < SETTLED) {
@@ -210,11 +248,12 @@ export function Hero({ lines, tiles, cta, note }: Props) {
         <h1
           ref={headingRef}
           aria-label={lines.join(" ")}
-          className="font-display text-[9vw] leading-[0.95] font-bold tracking-[-0.035em] uppercase select-none md:text-[8.5vw]"
+          className="text-[9vw] leading-[0.95] font-bold tracking-[-0.035em] uppercase select-none md:text-[8.5vw]"
         >
           {lines.map((line, lineIndex) => (
             <span
               key={line}
+              data-line
               aria-hidden
               className={`block whitespace-pre ${lineIndex === 0 ? "text-[#131313]" : "text-[#9A9A96]"}`}
             >
@@ -265,7 +304,7 @@ export function Hero({ lines, tiles, cta, note }: Props) {
           href={cta.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-[#131313] px-6 py-3 text-xs tracking-[0.12em] text-cream uppercase transition-colors hover:bg-umber"
+          className="rounded-full bg-[#131313] px-6 py-3 text-xs font-medium tracking-[0.06em] text-cream uppercase transition-colors hover:bg-umber"
         >
           {cta.label}
         </a>

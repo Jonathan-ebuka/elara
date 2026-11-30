@@ -7,9 +7,7 @@
   --color-clay: #86725f;
   --color-umber: #6b5a4c;
   --color-ink: #3a2f27;
-  --font-sans: var(--font-jost);
-  --font-serif: var(--font-cormorant);
-  --font-display: var(--font-inter-tight);
+  --font-sans: var(--font-inter-tight);
 }
 
 html {

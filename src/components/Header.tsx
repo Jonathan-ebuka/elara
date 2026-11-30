@@ -8,7 +8,7 @@ export function Header() {
         <a href="#top" aria-label={site.name} className="text-umber">
           <Wordmark />
         </a>
-        <nav aria-label="Primary" className="hidden gap-8 text-sm uppercase tracking-[0.18em] md:flex">
+        <nav aria-label="Primary" className="hidden gap-8 text-sm font-medium tracking-[0.04em] uppercase md:flex">
           {nav.map((item) => (
             <a key={item.href} href={item.href} className="transition-colors hover:text-clay">
               {item.label}
@@ -19,7 +19,7 @@ export function Header() {
           href={site.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-ink px-5 py-2 text-xs uppercase tracking-[0.18em] transition-colors hover:bg-ink hover:text-cream"
+          className="rounded-full border border-ink px-5 py-2 text-xs font-medium tracking-[0.06em] uppercase transition-colors hover:bg-ink hover:text-cream"
         >
           Book
         </a>
