@@ -1,6 +1,6 @@
 # Elara Haus
 
-Website for [Elara Haus](https://www.instagram.com/_elarahaus_/), a spa brand. Built with Next.js (App Router), TypeScript and Tailwind CSS.
+Website for [Elara Haus](https://www.instagram.com/_elarahaus_/), an aesthetics, beauty, movement and wellness space in Lekki, Lagos. Built with Next.js (App Router), TypeScript and Tailwind CSS.
 
 ## Develop
 
@@ -13,7 +13,7 @@ npm run lint
 
 ## Editing content
 
-All copy lives in `src/content/site.ts` — tagline, about text, treatments, visit details and the gallery list. Entries marked `PLACEHOLDER` are stand-in copy to be replaced with the brand's real wording.
+All copy lives in `src/content/site.ts` — tagline, about text, the services menu, visit details and the gallery list. The wording comes from the brand's Instagram posts. Services accept optional `duration` and `price` fields.
 
 ## Adding photos
 

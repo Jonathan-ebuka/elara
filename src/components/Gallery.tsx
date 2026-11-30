@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { gallery } from "@/content/site";
 
-const placeholderTones = ["bg-sand", "bg-clay/40", "bg-sand/60", "bg-clay/25", "bg-sand", "bg-clay/40"];
+const placeholderTones = ["bg-sand", "bg-clay/35", "bg-sand/60", "bg-clay/20", "bg-sand", "bg-clay/35"];
 
 export function Gallery() {
   if (gallery.length === 0) {

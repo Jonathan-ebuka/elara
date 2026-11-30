@@ -16,7 +16,7 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: `${site.name} — Spa`,
+  title: `${site.name} — Aesthetics, beauty, movement and wellness in Lekki, Lagos`,
   description: site.description,
   openGraph: {
     title: site.name,

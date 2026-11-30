@@ -1,11 +1,12 @@
 import { nav, site } from "@/content/site";
+import { Wordmark } from "./Wordmark";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-sand/50 bg-cream/85 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
-        <a href="#top" className="font-serif text-2xl tracking-wide">
-          {site.name}
+    <header className="sticky top-0 z-20 border-b border-sand/60 bg-cream/85 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3 sm:px-8">
+        <a href="#top" aria-label={site.name} className="text-umber">
+          <Wordmark />
         </a>
         <nav aria-label="Primary" className="hidden gap-8 text-sm uppercase tracking-[0.18em] md:flex">
           {nav.map((item) => (

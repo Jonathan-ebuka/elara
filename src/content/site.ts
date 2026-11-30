@@ -1,70 +1,95 @@
 /**
  * All brand copy for the Elara Haus site lives in this file.
- *
- * NOTE: Everything marked PLACEHOLDER is stand-in copy. It was not taken from
- * the Instagram profile (it could not be read automatically) and should be
- * replaced with the brand's real wording, services, hours and location.
+ * Wording is taken from the brand's Instagram posts (@_elarahaus_).
  */
 
 export const site = {
   name: "Elara Haus",
   handle: "@_elarahaus_",
   instagramUrl: "https://www.instagram.com/_elarahaus_/",
-  // PLACEHOLDER
-  tagline: "A quiet house for rest and ritual.",
-  // PLACEHOLDER
+  location: "Lekki, Lagos",
+  tagline: "Your new destination for aesthetics, beauty, movement and wellness.",
+  invitation: "Consider this your invitation to make a little more room for yourself.",
   description:
-    "Elara Haus is a spa devoted to slow, considered care for skin, body and mind.",
+    "Elara Haus brings together advanced aesthetics and skin treatments, IV therapy, medical weight management and sculpt classes, all in one welcoming space in the heart of Lekki, Lagos.",
 } as const;
 
 export const nav = [
-  { label: "The Haus", href: "#about" },
-  { label: "Treatments", href: "#treatments" },
+  { label: "About", href: "#about" },
+  { label: "Menu", href: "#menu" },
   { label: "Gallery", href: "#gallery" },
   { label: "Visit", href: "#visit" },
 ] as const;
 
-// PLACEHOLDER
 export const about = {
-  eyebrow: "The Haus",
-  heading: "Come in. Slow down. Leave lighter.",
+  eyebrow: "About us",
+  heading: "What started as a small idea",
   paragraphs: [
-    "Elara Haus was made for the hours you keep for yourself. Every visit is unhurried, every treatment shaped around how you arrive on the day.",
-    "Warm light, soft linen and practiced hands — a calm, private space where the only thing asked of you is to rest.",
+    "Elara Haus began with home visits, offering IV therapy and weight management support. What started as a small idea has grown into a thoughtfully designed space in the heart of Lekki, Lagos.",
+    "Today, Elara Haus brings together advanced aesthetics and skin treatments, IV therapy, medical weight management and sculpt classes, all in one welcoming space.",
+    "We want you to feel comfortable asking questions, talking through what you want and choosing treatments that make sense for you.",
   ],
   values: [
-    { title: "Unhurried", text: "Appointments with room to breathe, never back to back." },
-    { title: "Personal", text: "Care tailored to you, not a fixed script." },
-    { title: "Considered", text: "Thoughtful products, quiet rooms, attention to detail." },
+    { title: "No pressure", text: "Ask questions and talk through what you want." },
+    { title: "No one-size-fits-all approach", text: "Choose treatments that make sense for you." },
+    {
+      title: "Just good care",
+      text: "And attention to the little things that make a difference.",
+    },
   ],
+  closing: "We’re happy to welcome you to Elara Haus!",
 } as const;
 
-export type Treatment = {
+export const menu = {
+  eyebrow: "Menu",
+  heading: "Your guide to our services",
+  intro: "Aesthetic, wellness and fitness offerings.",
+} as const;
+
+export type Service = {
   name: string;
   description: string;
-  /** e.g. "60 min" — leave undefined until confirmed */
+  /** e.g. "60 min" — optional, shown when set */
   duration?: string;
-  /** e.g. "₦25,000" — leave undefined until confirmed */
+  /** e.g. "₦25,000" — optional, shown when set */
   price?: string;
 };
 
-// PLACEHOLDER — replace with the real treatment menu (durations and prices optional)
-export const treatments: Treatment[] = [
+export const services: Service[] = [
   {
-    name: "Massage",
-    description: "Full-body massage to release tension and restore ease.",
+    name: "Sculpt Fitness Classes",
+    description:
+      "Discover Infrared Sculpt, Red Light Sculpt and HeroBoard classes designed to build strength, improve flexibility and make movement feel good.",
   },
   {
-    name: "Facials",
-    description: "Skin treatments chosen for your skin on the day.",
+    name: "IV & Peptide Therapy",
+    description:
+      "Explore personalised IV hydration, vitamin infusions and medically supervised peptide therapies tailored to your wellness needs.",
   },
   {
-    name: "Body Rituals",
-    description: "Scrubs, wraps and polish for soft, renewed skin.",
+    name: "Medical Weight Management",
+    description:
+      "Personalised, medically supervised programmes designed to support your weight management goals.",
   },
   {
-    name: "Hands & Feet",
-    description: "Manicures and pedicures finished with care.",
+    name: "Facials & Advanced Skin Treatments",
+    description:
+      "Personalised facials, Hydrafacials, microneedling, dermaplaning and advanced treatments to refresh and rejuvenate your skin.",
+  },
+  {
+    name: "Botox & Dermal Fillers",
+    description:
+      "Soften fine lines, restore volume and enhance your natural features with subtle, personalised treatments.",
+  },
+  {
+    name: "Laser Treatments & Sugar Waxing",
+    description:
+      "Discover professional laser hair removal, tattoo removal and sugar waxing treatments tailored to your skin and individual needs.",
+  },
+  {
+    name: "Professional Teeth Whitening",
+    description:
+      "Brighten your smile with professional whitening treatments designed to reduce stains and enhance your natural smile.",
   },
 ];
 
@@ -80,11 +105,15 @@ export type GalleryImage = {
  */
 export const gallery: GalleryImage[] = [];
 
-// PLACEHOLDER — add address, opening hours and phone once confirmed
 export const visit = {
   eyebrow: "Visit",
-  heading: "Reserve your time at the Haus",
-  text: "Bookings are taken through Instagram. Send a message and we will find a time that suits you.",
-  ctaLabel: "Book on Instagram",
-  details: [] as { label: string; value: string }[],
+  heading: "We’ve been waiting to welcome you",
+  // Booking method is assumed — confirm how clients should book.
+  text: "Find us in the heart of Lekki, Lagos. For bookings, class times and enquiries, message us on Instagram.",
+  ctaLabel: "Message us on Instagram",
+  // Add street address, opening hours and phone here once confirmed.
+  details: [{ label: "Location", value: "Lekki, Lagos, Nigeria" }] as {
+    label: string;
+    value: string;
+  }[],
 };
