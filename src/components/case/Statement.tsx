@@ -39,7 +39,7 @@ export function Statement({ text }: { text: string }) {
     <section className="px-4 pt-24 pb-28 md:px-6 md:pt-32 md:pb-40">
       <h2
         ref={root}
-        className="max-w-[1100px] font-display text-[11vw] leading-[0.95] uppercase opacity-0 md:max-w-[70%] md:text-[6.5vw]"
+        className="max-w-[1100px] text-[9vw] leading-[0.95] font-bold tracking-[-0.045em] uppercase opacity-0 md:max-w-[75%] md:text-[5vw]"
       >
         {text}
       </h2>

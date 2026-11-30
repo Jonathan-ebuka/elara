@@ -53,7 +53,7 @@ export function IdeaBlock({ label, image, paragraphs, link }: Props) {
         <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 25vw, 100vw" className="object-cover" />
       </div>
       <div className="col-span-12 mt-8 md:col-span-5 md:col-start-7 md:mt-0">
-        <h2 data-idea-label className="font-display text-[22px] leading-none uppercase opacity-0">
+        <h2 data-idea-label className="text-[20px] leading-none font-bold tracking-[-0.02em] uppercase opacity-0">
           {label}
         </h2>
         <div className="mt-6 max-w-[520px] space-y-5 text-[15px] leading-[1.6] text-[#F2F2F2]/85">

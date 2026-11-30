@@ -78,8 +78,8 @@ export function NextProject({ tag, title, color, image, href, footer }: Props) {
         className="group relative grid min-h-svh grid-rows-[1fr_auto] text-[#F2F2F2] md:h-svh md:grid-cols-2 md:grid-rows-1"
       >
         <div data-next-panel className="relative flex min-h-[60svh] flex-col justify-between p-4 pt-20 md:p-6 md:pt-20" style={{ background: color }}>
-          <p className="self-start border border-current px-1.5 py-1 font-display text-[13px] leading-none uppercase">{tag}</p>
-          <h2 className="font-display text-[15vw] leading-[0.9] uppercase transition-transform duration-500 ease-out group-hover:translate-x-2 md:text-[7vw]">
+          <p className="self-start border border-current px-1.5 py-1 text-[12px] leading-none font-medium tracking-[0.06em] uppercase">{tag}</p>
+          <h2 className="text-[12vw] leading-[0.9] font-bold tracking-[-0.045em] uppercase transition-transform duration-500 ease-out group-hover:translate-x-2 md:text-[5.5vw]">
             {title.map((line) => (
               <span key={line} className="block overflow-hidden">
                 <span data-next-line className="block" style={{ transform: "translateY(110%)" }}>
@@ -100,7 +100,7 @@ export function NextProject({ tag, title, color, image, href, footer }: Props) {
             />
           </div>
         </div>
-        <div className="absolute inset-x-0 bottom-0 flex justify-between px-4 py-3 font-display text-[11px] tracking-[0.04em] uppercase md:px-6">
+        <div className="absolute inset-x-0 bottom-0 flex justify-between px-4 py-3 text-[11px] font-medium tracking-[0.06em] uppercase md:px-6">
           <span>{footer[0]}</span>
           <span>{footer[1]}</span>
         </div>

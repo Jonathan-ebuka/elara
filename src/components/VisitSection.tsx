@@ -19,7 +19,7 @@ export function VisitSection({
   return (
     <section id="visit" className="scroll-mt-16 px-5 py-20 sm:px-8 sm:py-28">
       <div
-        className={`mx-auto grid max-w-6xl gap-4 md:gap-6 ${
+        className={`mx-auto grid max-w-6xl gap-12 md:gap-6 ${
           hideTextOnDesktop ? "md:max-w-xl md:grid-cols-1" : "md:grid-cols-2"
         }`}
       >

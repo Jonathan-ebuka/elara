@@ -8,7 +8,6 @@
   --color-umber: #6b5a4c;
   --color-ink: #3a2f27;
   --font-sans: var(--font-inter-tight);
-  --font-display: var(--font-anton);
   --animate-fade-in: fade-in 0.35s ease-out;
 
   @keyframes fade-in {

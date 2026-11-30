@@ -49,12 +49,12 @@ export function StatsList({ stats }: { stats: Stat[] }) {
         <div key={stat.label} data-stat-row className="relative grid grid-cols-12 gap-4 py-6 md:py-8">
           <span data-stat-line aria-hidden className="absolute inset-x-0 top-0 h-px origin-left bg-white/12" />
           <div className="col-span-12 overflow-hidden md:col-span-5">
-            <p data-stat-in className="font-display text-[18vw] leading-[0.9] md:text-[4.5vw]">
+            <p data-stat-in className="text-[16vw] leading-[0.9] font-bold tracking-[-0.045em] md:text-[4vw]">
               <span data-stat-number>{format(stat.value, stat.suffix)}</span>
             </p>
           </div>
           <div className="col-span-12 overflow-hidden md:col-span-6 md:col-start-7 md:self-end">
-            <p data-stat-in className="font-display text-[16px] leading-tight uppercase">
+            <p data-stat-in className="text-[14px] leading-tight font-semibold tracking-[0.02em] uppercase">
               {stat.label}
             </p>
           </div>

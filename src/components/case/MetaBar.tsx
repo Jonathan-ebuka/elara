@@ -12,7 +12,7 @@ export function MetaBar({ category, detail }: { category: string; detail: string
   return (
     <div
       ref={root}
-      className="flex justify-between gap-6 border-b border-white/12 px-4 py-4 font-display text-[11px] tracking-[0.04em] text-[#8A8A8A] uppercase opacity-0 md:px-6"
+      className="flex justify-between gap-6 border-b border-white/12 px-4 py-4 text-[11px] font-medium tracking-[0.06em] text-[#8A8A8A] uppercase opacity-0 md:px-6"
     >
       <span>{category}</span>
       <span className="text-right">{detail}</span>
