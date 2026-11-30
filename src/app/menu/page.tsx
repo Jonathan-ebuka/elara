@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
+import { CtaPill, WhatsAppIcon } from "@/components/CtaPill";
 import { ServiceCard } from "@/components/ServiceCard";
 import { VisitSection } from "@/components/VisitSection";
-import { menu, services, site, values, visit } from "@/content/site";
+import { menu, services, values, whatsapp } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Menu",
@@ -44,14 +45,7 @@ export default function MenuPage() {
               {values[0].text}
             </p>
             <div>
-              <a
-                href={site.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block rounded-full bg-cream px-7 py-3.5 text-xs font-medium tracking-[0.06em] text-ink uppercase transition-colors hover:bg-white"
-              >
-                {visit.ctaLabel}
-              </a>
+              <CtaPill label="Chat on WhatsApp" href={whatsapp.href} external icon={<WhatsAppIcon />} />
             </div>
           </div>
         </div>

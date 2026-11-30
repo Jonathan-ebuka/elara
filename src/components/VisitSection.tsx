@@ -1,4 +1,5 @@
-import { book, site, visit } from "@/content/site";
+import { book, site, visit, whatsapp } from "@/content/site";
+import { CtaPill, WhatsAppIcon } from "./CtaPill";
 import { Eyebrow } from "./Eyebrow";
 import { Monogram } from "./Brand";
 
@@ -27,23 +28,9 @@ export function VisitSection() {
           <p className="text-3xl leading-[1] font-bold tracking-[-0.035em] uppercase lg:text-4xl">
             {site.invitation}
           </p>
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={book.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-cream px-7 py-3.5 text-xs font-medium tracking-[0.06em] text-ink uppercase transition-colors hover:bg-white"
-            >
-              {book.cta}
-            </a>
-            <a
-              href={site.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-cream/60 px-7 py-3.5 text-xs font-medium tracking-[0.06em] uppercase transition-colors hover:bg-cream hover:text-ink"
-            >
-              {visit.ctaLabel}
-            </a>
+          <div className="flex flex-wrap gap-2.5">
+            <CtaPill label={book.cta} href={book.href} external />
+            <CtaPill label={whatsapp.label} href={whatsapp.href} external icon={<WhatsAppIcon />} />
           </div>
         </div>
       </div>

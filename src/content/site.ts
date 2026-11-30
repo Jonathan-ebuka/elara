@@ -71,6 +71,12 @@ export const links = {
 /** Footer links, in order. */
 export const nav = [links.about, links.gallery, links.menu] as const;
 
+/** WhatsApp chat (link-in-bio redirect to the brand's WhatsApp). */
+export const whatsapp = {
+  label: "WhatsApp",
+  href: "https://tr.ee/c8jMp1vqL1",
+} as const;
+
 /**
  * Online booking (Splice). Visits from the site are tagged
  * utm_source=website so they can be told apart from Instagram in Splice.
@@ -197,19 +203,19 @@ export type GalleryImage = {
 export const gallerySequence = {
   title: "Inside the Haus",
   images: [
-    { src: "/images/photos/face-massage.jpg", alt: "Head massage on a treatment bed", layer: "far", x: 8, y: 10, width: 8, mobileWidth: 20, aspect: 0.669 },
-    { src: "/images/photos/candle-room.jpg", alt: "Candlelit treatment room with rolled towels", layer: "far", x: 80, y: 12, width: 8, mobileWidth: 20, aspect: 0.667 },
-    { src: "/images/photos/steam-towel.jpg", alt: "Warm towel pressed on the back during a treatment", layer: "far", x: 64, y: 78, width: 7, mobileWidth: 18, aspect: 0.668 },
-    { src: "/images/photos/candles-oil.jpg", alt: "Candles, a dropper bottle and a folded towel on a wooden tray", layer: "mid", x: 15, y: 60, width: 12, mobileWidth: 40, aspect: 0.716 },
-    { src: "/images/photos/oil-pour.jpg", alt: "Warm oil poured onto the back during a massage", layer: "mid", x: 67, y: 28, width: 13, mobileWidth: 32, aspect: 0.8, overTitle: true },
-    { src: "/images/photos/reformer-weights.jpg", alt: "Light hand weights on a reformer in the sun", layer: "mid", x: 76, y: 120, width: 12, mobileWidth: 30, aspect: 0.75, desktopOnly: true },
-    { src: "/images/photos/reformer-pose.jpg", alt: "Reformer pilates pose", layer: "mid", x: 45, y: 95, width: 12, mobileWidth: 30, aspect: 0.75, desktopOnly: true },
-    { src: "/images/photos/ball-pose.jpg", alt: "Sculpt class leg lift with a small ball", layer: "mid", x: 27, y: 150, width: 11, mobileWidth: 28, aspect: 0.764, desktopOnly: true },
-    { src: "/images/photos/treatment-room.jpg", alt: "Treatment room with a plant and warm cove lighting", layer: "near", x: -2, y: 82, width: 19, mobileWidth: 44, aspect: 0.685 },
-    { src: "/images/photos/mats.jpg", alt: "Rolled exercise mats", layer: "near", x: 74, y: 170, width: 18, mobileWidth: 44, aspect: 0.666 },
-    { src: "/images/photos/arch-walk.jpg", alt: "Guest walking past an arched doorway", layer: "near", x: 33, y: 150, width: 20, mobileWidth: 48, aspect: 0.8, desktopOnly: true },
-    { src: "/images/photos/pilates-class.jpg", alt: "Mat pilates class in warm afternoon light", layer: "near", x: 60, y: 232, width: 24, mobileWidth: 64, aspect: 1.499 },
-    { src: "/images/photos/step-class.jpg", alt: "Step class in silhouette against a warm glow", layer: "mid", x: 50, y: 178, width: 14, mobileWidth: 36, aspect: 1.5 },
+    { src: "/images/photos/face-massage.jpg", alt: "Head massage on a treatment bed", layer: "far", x: 4, y: 8, width: 8, mobileWidth: 20, aspect: 0.669 },
+    { src: "/images/photos/candle-room.jpg", alt: "Candlelit treatment room with rolled towels", layer: "far", x: 86, y: 30, width: 8, mobileWidth: 20, aspect: 0.667 },
+    { src: "/images/photos/steam-towel.jpg", alt: "Warm towel pressed on the back during a treatment", layer: "far", x: 30, y: 70, width: 7, mobileWidth: 18, aspect: 0.668 },
+    { src: "/images/photos/candles-oil.jpg", alt: "Candles, a dropper bottle and a folded towel on a wooden tray", layer: "mid", x: 24, y: 40, width: 12, mobileWidth: 40, aspect: 0.716 },
+    { src: "/images/photos/oil-pour.jpg", alt: "Warm oil poured onto the back during a massage", layer: "mid", x: 72, y: 18, width: 13, mobileWidth: 32, aspect: 0.8, overTitle: true },
+    { src: "/images/photos/reformer-weights.jpg", alt: "Light hand weights on a reformer in the sun", layer: "mid", x: 60, y: 110, width: 12, mobileWidth: 30, aspect: 0.75, desktopOnly: true },
+    { src: "/images/photos/reformer-pose.jpg", alt: "Reformer pilates pose", layer: "mid", x: 46, y: 92, width: 12, mobileWidth: 30, aspect: 0.75, desktopOnly: true },
+    { src: "/images/photos/ball-pose.jpg", alt: "Sculpt class leg lift with a small ball", layer: "mid", x: 6, y: 135, width: 11, mobileWidth: 28, aspect: 0.764, desktopOnly: true },
+    { src: "/images/photos/treatment-room.jpg", alt: "Treatment room with a plant and warm cove lighting", layer: "near", x: -3, y: 75, width: 19, mobileWidth: 44, aspect: 0.685 },
+    { src: "/images/photos/mats.jpg", alt: "Rolled exercise mats", layer: "near", x: 78, y: 150, width: 18, mobileWidth: 44, aspect: 0.666 },
+    { src: "/images/photos/arch-walk.jpg", alt: "Guest walking past an arched doorway", layer: "near", x: 18, y: 185, width: 20, mobileWidth: 48, aspect: 0.8, desktopOnly: true },
+    { src: "/images/photos/pilates-class.jpg", alt: "Mat pilates class in warm afternoon light", layer: "near", x: 8, y: 255, width: 24, mobileWidth: 64, aspect: 1.499 },
+    { src: "/images/photos/step-class.jpg", alt: "Step class in silhouette against a warm glow", layer: "mid", x: 70, y: 175, width: 14, mobileWidth: 36, aspect: 1.5 },
   ] satisfies GalleryImage[],
   /** The photo the camera flies into; it then stays as the backdrop for the values. */
   focus: { src: "/images/photos/therapist-silhouette.jpg", alt: "Therapist preparing towels in a softly backlit treatment room" },

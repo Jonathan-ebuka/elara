@@ -8,6 +8,7 @@ import Image from "next/image";
 import { type CSSProperties, useRef, useState } from "react";
 import { INTRO_PLAYED_KEY as PLAYED_KEY, markIntroPlayed } from "@/lib/intro";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
+import { CtaPill, WhatsAppIcon } from "./CtaPill";
 import { REDUCED_MOTION } from "@/lib/useMediaQuery";
 import {
   TILE_HEIGHT_EM,
@@ -26,8 +27,8 @@ const SLIDE_FADE = 1.8;
 type Props = {
   /** Headline, one entry per line. */
   title: readonly string[];
-  /** Small brand handle shown above the headline. */
-  handle: { label: string; href: string };
+  /** Second button next to the CTA (WhatsApp). */
+  chat: { label: string; href: string };
   /** Tiny labels shown left, centre and right while the photo opens. */
   words: readonly [string, string, string];
   /** Background photos, shown one after another; the intro opens on the first. */
@@ -48,7 +49,7 @@ type Props = {
  * On repeat visits in the same session, or with reduced motion, it skips to
  * the final state with a short fade.
  */
-export function HeroIntro({ title, words, images, intro, cta, tiles, handle }: Props) {
+export function HeroIntro({ title, words, images, intro, cta, tiles, chat }: Props) {
   const root = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -173,7 +174,6 @@ export function HeroIntro({ title, words, images, intro, cta, tiles, handle }: P
           .to(wordEls, { opacity: 0, duration: 0.3, ease: "power2.in" }, 3.1)
 
           // 5. Title: a soft wave of brightness, left to right.
-          .fromTo(q("[data-handle]"), { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 3.4)
           .fromTo(chars, { opacity: 0 }, { opacity: 0.4, duration: 0.15, stagger: 0.02, ease: "none" }, 3.5)
           .to(chars, { opacity: 1, duration: 0.3, stagger: 0.02, ease: "power1.out" }, 3.62)
 
@@ -254,17 +254,7 @@ export function HeroIntro({ title, words, images, intro, cta, tiles, handle }: P
           </span>
         </div>
 
-        <div className="absolute inset-x-4 top-1/2 flex -translate-y-1/2 flex-col items-center gap-5 md:gap-7">
-          <a
-            data-handle
-            data-intro-hide
-            href={handle.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-[12px] font-medium tracking-[0.08em] transition-opacity hover:opacity-70 md:text-[13px]"
-          >
-            {handle.label}
-          </a>
+        <div className="absolute inset-x-4 top-1/2 -translate-y-1/2">
           <h1
             ref={titleRef}
             aria-label={title.join(" ")}
@@ -294,16 +284,10 @@ export function HeroIntro({ title, words, images, intro, cta, tiles, handle }: P
             <p data-intro-text data-intro-hide className="max-w-[270px] text-[14px] leading-[1.5] md:text-right">
               {intro}
             </p>
-            <a
-              data-intro-cta
-              data-intro-hide
-              href={cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-[240px] items-center justify-between bg-[#EDE9E3] px-4 py-3 text-[13px] font-medium text-[#0E0E0E] transition-colors hover:bg-white"
-            >
-              {cta.label} <span aria-hidden>→</span>
-            </a>
+            <div data-intro-cta data-intro-hide className="flex flex-wrap gap-2.5 md:justify-end">
+              <CtaPill label={cta.label} href={cta.href} external />
+              <CtaPill label={chat.label} href={chat.href} external icon={<WhatsAppIcon />} />
+            </div>
           </div>
         </div>
       </div>
