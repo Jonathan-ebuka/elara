@@ -63,6 +63,7 @@ export const hero = {
 
 /** Site navigation. The header and the phone nav pick from these. */
 export const links = {
+  home: { label: "Home", href: "/" },
   about: { label: "About", href: "/about" },
   gallery: { label: "Gallery", href: "/gallery" },
   menu: { label: "Menu", href: "/menu" },

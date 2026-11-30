@@ -15,6 +15,8 @@ import {
   TILE_WIDTH_EM,
   TileLetters,
   useLetterTiles,
+  useAutoLetterTiles,
+  useAutoTileEnabled,
   useTileEffectEnabled,
 } from "./LetterTiles";
 
@@ -55,7 +57,9 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
   const imageRef = useRef<HTMLImageElement>(null);
   const [done, setDone] = useState(false);
   const tileCapable = useTileEffectEnabled();
+  const autoTiles = useAutoTileEnabled();
   useLetterTiles(root, titleRef, done);
+  useAutoLetterTiles(titleRef, done);
 
   useGSAP(
     (_context, contextSafe) => {
@@ -259,18 +263,18 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
             ref={titleRef}
             aria-label={title.join(" ")}
             style={{ "--tile-w": `${TILE_WIDTH_EM}em`, "--tile-h": `${TILE_HEIGHT_EM}em` } as CSSProperties}
-            className="text-center text-[9vw] leading-[0.95] font-medium tracking-[-0.04em] uppercase select-none md:text-[6.5vw]"
+            className="text-center text-[13.5vw] leading-[0.95] font-medium tracking-[-0.04em] uppercase select-none md:text-[6.5vw]"
           >
             <span data-title-inner className="inline-block">
               <TileLetters
                 lines={title}
                 tiles={tiles}
-                withTiles={tileCapable}
-                lineClassName={(line) => `block ${line > 0 ? "text-[#EDE9E3]/70" : ""}`}
+                withTiles={tileCapable || autoTiles}
+                lineClassName={(line) => `block text-balance md:text-wrap ${line > 0 ? "text-[#EDE9E3]/70" : ""}`}
               />
             </span>
           </h1>
-          <div data-hero-cta data-intro-hide className="mt-8 flex flex-wrap justify-center gap-3 md:mt-10">
+          <div data-hero-cta data-intro-hide className="mt-10 hidden flex-wrap justify-center gap-3 md:flex">
             <CtaPill label={book.label} href={book.href} external />
             <CtaPill label={menu.label} href={menu.href} variant="outline" />
           </div>

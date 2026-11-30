@@ -4,7 +4,13 @@
 // (<TileLetters>) and the pointer-driven animation (useLetterTiles).
 
 import Image from "next/image";
-import { Fragment, type ReactNode, type RefObject, useEffect, useSyncExternalStore } from "react";
+import {
+  Fragment,
+  type ReactNode,
+  type RefObject,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 
 /** How many letters turn into tiles at once. */
 const GROUP_SIZE = 3;
@@ -59,7 +65,10 @@ function step(spring: Spring, dt: number) {
 }
 
 function isSettled(spring: Spring, epsilon: number) {
-  return Math.abs(spring.value - spring.target) < epsilon && Math.abs(spring.velocity) < epsilon * 10;
+  return (
+    Math.abs(spring.value - spring.target) < epsilon &&
+    Math.abs(spring.velocity) < epsilon * 10
+  );
 }
 
 function snap(spring: Spring) {
@@ -141,27 +150,39 @@ export function useLetterTiles(
     const heading = headingRef.current;
     if (!enabled || !hero || !heading) return;
 
-    const lineEls = Array.from(heading.querySelectorAll<HTMLElement>("[data-line]"));
-    const chars: Char[] = lineEls.flatMap((lineEl, line) =>
-      Array.from(lineEl.querySelectorAll<HTMLElement>("[data-char]"), (slot, order) => ({
-        slot,
-        glyph: slot.querySelector<HTMLElement>("[data-glyph]")!,
-        tile: slot.querySelector<HTMLElement>("[data-tile]")!,
-        shadow: slot.querySelector<HTMLElement>("[data-shadow]")!,
-        x: 0,
-        y: 0,
-        halfWidth: 0,
-        halfHeight: 0,
-        line,
-        order,
-        presence: { value: 0, velocity: 0, target: 0 },
-        shift: { value: 0, velocity: 0, target: 0 },
-        side: 0,
-      })),
+    const lineEls = Array.from(
+      heading.querySelectorAll<HTMLElement>("[data-line]"),
     );
-    const byLine = lineEls.map((_, line) => chars.filter((char) => char.line === line));
+    const chars: Char[] = lineEls.flatMap((lineEl, line) =>
+      Array.from(
+        lineEl.querySelectorAll<HTMLElement>("[data-char]"),
+        (slot, order) => ({
+          slot,
+          glyph: slot.querySelector<HTMLElement>("[data-glyph]")!,
+          tile: slot.querySelector<HTMLElement>("[data-tile]")!,
+          shadow: slot.querySelector<HTMLElement>("[data-shadow]")!,
+          x: 0,
+          y: 0,
+          halfWidth: 0,
+          halfHeight: 0,
+          line,
+          order,
+          presence: { value: 0, velocity: 0, target: 0 },
+          shift: { value: 0, velocity: 0, target: 0 },
+          side: 0,
+        }),
+      ),
+    );
+    const byLine = lineEls.map((_, line) =>
+      chars.filter((char) => char.line === line),
+    );
     /** Each line's text box in page coordinates: first letter to last, glyph top to bottom. */
-    const lineBoxes = byLine.map(() => ({ left: 0, right: 0, top: 0, bottom: 0 }));
+    const lineBoxes = byLine.map(() => ({
+      left: 0,
+      right: 0,
+      top: 0,
+      bottom: 0,
+    }));
 
     let fontSize = 16;
     let pointer: { x: number; y: number } | null = null;
@@ -196,7 +217,8 @@ export function useLetterTiles(
       if (!pointer) return null;
       const { x, y } = pointer;
       const line = lineBoxes.findIndex(
-        (box) => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
+        (box) =>
+          x >= box.left && x <= box.right && y >= box.top && y <= box.bottom,
       );
       if (line === -1) return null;
 
@@ -255,7 +277,10 @@ export function useLetterTiles(
       let moving = false;
       for (const char of chars) {
         if (isSettled(char.presence, 0.002) && isSettled(char.shift, 0.2)) {
-          if (char.presence.value !== char.presence.target || char.shift.value !== char.shift.target) {
+          if (
+            char.presence.value !== char.presence.target ||
+            char.shift.value !== char.shift.target
+          ) {
             snap(char.presence);
             snap(char.shift);
             paint(char, fontSize);
@@ -338,54 +363,178 @@ export function TileLetters({
   const enabled = withTiles;
   return (
     <>
-          {lines.map((line, lineIndex) => (
+      {lines.map((line, lineIndex) => (
         <Fragment key={line}>
           {lineIndex > 0 && separator}
-        <span
-          data-line
-          aria-hidden
-          className={`whitespace-pre ${lineClassName(lineIndex)}`}
-        >
-          {Array.from(line, (character) => {
-            const index = charIndex++;
-            if (character === " ") {
-              return (
-                <span key={index} className="inline-block">
-                  {" "}
-                </span>
-              );
-            }
-            return (
-              <span key={index} data-char className="relative inline-block">
-                <span data-glyph className="inline-block will-change-[transform,opacity,filter]">
-                  {character}
-                </span>
-                {enabled && (
-                  <span
-                    data-tile
-                    className="pointer-events-none absolute top-1/2 left-1/2 block h-[var(--tile-h)] w-[var(--tile-w)] [transform:translate(-50%,-50%)_scale(0)] opacity-0 will-change-[transform,opacity,filter]"
-                  >
+          <span
+            data-line
+            aria-hidden
+            className={`md:whitespace-pre ${lineClassName(lineIndex)}`}
+          >
+            {line.split(" ").map((word, wordIndex, words) => {
+              // Each word's letters stay together so lines only break between words.
+              const letters = Array.from(word, (character) => {
+                const index = charIndex++;
+                return (
+                  <span key={index} data-char className="relative inline-block">
                     <span
-                      data-shadow
-                      className="absolute inset-0 rounded-[7px] opacity-0 shadow-[0_10px_28px_rgba(0,0,0,0.16)]"
-                    />
-                    <Image
-                      src={tiles[index % tiles.length]}
-                      alt=""
-                      fill
-                      sizes="(min-width: 768px) 8vw, 10vw"
-                      loading="eager"
-                      draggable={false}
-                      className="rounded-[7px] object-cover"
-                    />
+                      data-glyph
+                      className="inline-block will-change-[transform,opacity,filter]"
+                    >
+                      {character}
+                    </span>
+                    {enabled && (
+                      <span
+                        data-tile
+                        className="pointer-events-none absolute top-1/2 left-1/2 block h-[var(--tile-h)] w-[var(--tile-w)] [transform:translate(-50%,-50%)_scale(0)] opacity-0 will-change-[transform,opacity,filter]"
+                      >
+                        <span
+                          data-shadow
+                          className="absolute inset-0 rounded-[7px] opacity-0 shadow-[0_10px_28px_rgba(0,0,0,0.16)]"
+                        />
+                        <Image
+                          src={tiles[index % tiles.length]}
+                          alt=""
+                          fill
+                          sizes="(min-width: 768px) 8vw, 10vw"
+                          loading="eager"
+                          draggable={false}
+                          className="rounded-[7px] object-cover"
+                        />
+                      </span>
+                    )}
                   </span>
-                )}
-              </span>
-            );
-          })}
-        </span>
+                );
+              });
+              if (wordIndex < words.length - 1) charIndex++; // the space keeps its tile index
+              return (
+                <Fragment key={wordIndex}>
+                  <span className="inline-block whitespace-nowrap">
+                    {letters}
+                  </span>
+                  {wordIndex < words.length - 1 && " "}
+                </Fragment>
+              );
+            })}
+          </span>
         </Fragment>
       ))}
     </>
   );
+}
+
+/** Touch screens (no hover) with motion allowed: the headline animates itself. */
+const AUTO_QUERY = "(hover: none), (pointer: coarse)";
+
+export function useAutoTileEnabled() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const queries = [
+        window.matchMedia(AUTO_QUERY),
+        window.matchMedia("(prefers-reduced-motion: reduce)"),
+      ];
+      queries.forEach((query) => query.addEventListener("change", onChange));
+      return () =>
+        queries.forEach((query) =>
+          query.removeEventListener("change", onChange),
+        );
+    },
+    () =>
+      window.matchMedia(AUTO_QUERY).matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => false,
+  );
+}
+
+/** Letters per second the current travels at, and the pause between passes. */
+const FLOW_SPEED = 3.2;
+const FLOW_PAUSE = 1.4;
+/** How far either side of the current a letter starts to show its tile, in letters. */
+const FLOW_REACH = 1.1;
+
+/**
+ * Touch-screen version of the tile effect: with no cursor to follow, a
+ * "current" runs through the headline on its own, letter by letter in
+ * reading order. The letter it is passing turns fully into its photo while
+ * the neighbours swell and fade on either side, so the photo seems to flow
+ * from one letter into the next rather than jump. Loops with a short rest,
+ * and sleeps while the headline is off screen.
+ */
+export function useAutoLetterTiles(
+  headingRef: RefObject<HTMLElement | null>,
+  active: boolean,
+) {
+  const enabled = useAutoTileEnabled() && active;
+
+  useEffect(() => {
+    const heading = headingRef.current;
+    if (!enabled || !heading) return;
+
+    const chars: Char[] = Array.from(
+      heading.querySelectorAll<HTMLElement>("[data-char]"),
+      (slot, order) => ({
+        slot,
+        glyph: slot.querySelector<HTMLElement>("[data-glyph]")!,
+        tile: slot.querySelector<HTMLElement>("[data-tile]")!,
+        shadow: slot.querySelector<HTMLElement>("[data-shadow]")!,
+        x: 0,
+        y: 0,
+        halfWidth: 0,
+        halfHeight: 0,
+        line: 0,
+        order,
+        presence: { value: 0, velocity: 0, target: 0 },
+        shift: { value: 0, velocity: 0, target: 0 },
+        side: 0,
+      }),
+    ).filter((char) => char.tile);
+    if (!chars.length) return;
+
+    const cycle = (chars.length + FLOW_REACH * 2) / FLOW_SPEED + FLOW_PAUSE;
+    let fontSize = parseFloat(getComputedStyle(heading).fontSize);
+    let frame = 0;
+    let last = 0;
+    let elapsed = 0;
+    let visible = true;
+
+    const tick = (time: number) => {
+      const dt = last ? Math.min(time - last, 50) / 1000 : 1 / 60;
+      last = time;
+      elapsed = (elapsed + dt) % cycle;
+      // Position of the current, in letters; it starts just before the first.
+      const position = elapsed * FLOW_SPEED - FLOW_REACH;
+      for (const char of chars) {
+        const distance = Math.abs(char.order - position);
+        const t = clamp01(1 - distance / FLOW_REACH);
+        char.presence.target = t * t * (3 - 2 * t);
+        step(char.presence, dt);
+        paint(char, fontSize);
+      }
+      frame = visible ? requestAnimationFrame(tick) : 0;
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !frame) {
+        last = 0;
+        frame = requestAnimationFrame(tick);
+      }
+    });
+    observer.observe(heading);
+    const onResize = () => {
+      fontSize = parseFloat(getComputedStyle(heading).fontSize);
+    };
+    window.addEventListener("resize", onResize);
+    frame = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", onResize);
+      for (const char of chars) {
+        snap(Object.assign(char.presence, { target: 0 }));
+        paint(char, fontSize);
+      }
+    };
+  }, [enabled, headingRef]);
 }
