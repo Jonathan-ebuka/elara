@@ -27,7 +27,7 @@ export function VisitSection({
         }`}
       >
         <div
-          className={`flex-col justify-between gap-10 md:py-2 ${hideTextOnMobile ? "hidden" : "flex"} ${
+          className={`flex-col justify-between gap-10 text-center md:py-2 md:text-left ${hideTextOnMobile ? "hidden" : "flex"} ${
             hideTextOnDesktop ? "md:hidden" : "md:flex"
           }`}
         >
@@ -38,8 +38,8 @@ export function VisitSection({
             <h2 data-reveal="lines" className="mt-6 text-5xl leading-[0.95] font-bold tracking-[-0.035em] uppercase lg:text-6xl">
               {visit.heading}
             </h2>
-            <p data-reveal="up" data-reveal-delay="0.2" className="mt-6 max-w-sm text-lg leading-relaxed text-umber">{visit.questions}</p>
-            <div data-reveal="up" data-reveal-delay="0.3" className="mt-7 flex flex-wrap gap-3">
+            <p data-reveal="up" data-reveal-delay="0.2" className="mx-auto mt-6 max-w-sm text-lg md:mx-0 leading-relaxed text-umber">{visit.questions}</p>
+            <div data-reveal="up" data-reveal-delay="0.3" className="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
               <CtaPill label="WhatsApp" href={whatsapp.href} external variant="solid-dark" />
               <CtaPill label="Instagram" href={site.instagramUrl} external variant="outline-dark" />
             </div>

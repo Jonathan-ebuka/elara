@@ -281,7 +281,7 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
 
         <div className="absolute inset-x-4 bottom-24 flex items-end justify-between gap-6 sm:inset-x-8 md:bottom-7 md:justify-end">
           <div className="flex flex-col items-start gap-5 md:items-end">
-            <p data-intro-text data-intro-hide className="max-w-[270px] text-[14px] leading-[1.5] md:text-right">
+            <p data-intro-text data-intro-hide className="hidden max-w-[270px] md:block text-[14px] leading-[1.5] md:text-right">
               {intro}
             </p>
           </div>
