@@ -1,5 +1,5 @@
 import { book, site, visit, whatsapp } from "@/content/site";
-import { CtaPill, WhatsAppIcon } from "./CtaPill";
+import { CtaPill } from "./CtaPill";
 import { Eyebrow } from "./Eyebrow";
 import { Monogram } from "./Brand";
 
@@ -28,9 +28,9 @@ export function VisitSection() {
           <p className="text-3xl leading-[1] font-bold tracking-[-0.035em] uppercase lg:text-4xl">
             {site.invitation}
           </p>
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-3">
             <CtaPill label={book.cta} href={book.href} external />
-            <CtaPill label={whatsapp.label} href={whatsapp.href} external icon={<WhatsAppIcon />} />
+            <CtaPill label={whatsapp.label} href={whatsapp.href} external variant="outline" />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageIntro } from "@/components/PageIntro";
-import { CtaPill, WhatsAppIcon } from "@/components/CtaPill";
+import { CtaPill } from "@/components/CtaPill";
 import { ServiceCard } from "@/components/ServiceCard";
 import { VisitSection } from "@/components/VisitSection";
 import { menu, services, values, whatsapp } from "@/content/site";
@@ -45,7 +45,7 @@ export default function MenuPage() {
               {values[0].text}
             </p>
             <div>
-              <CtaPill label="Chat on WhatsApp" href={whatsapp.href} external icon={<WhatsAppIcon />} />
+              <CtaPill label="Chat on WhatsApp" href={whatsapp.href} external />
             </div>
           </div>
         </div>
