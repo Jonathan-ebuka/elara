@@ -12,6 +12,7 @@ export default function Home() {
           title={hero.title}
           words={hero.words}
           images={hero.backgrounds}
+          mobileImages={hero.mobileBackgrounds}
           intro={hero.intro}
           tiles={hero.tiles}
           book={{ label: book.cta, href: book.href }}

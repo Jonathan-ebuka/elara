@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Image from "next/image";
-import { type CSSProperties, useRef, useState } from "react";
+import { type CSSProperties, type RefObject, useRef, useState } from "react";
 import { INTRO_PLAYED_KEY as PLAYED_KEY, markIntroPlayed } from "@/lib/intro";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { CtaPill } from "./CtaPill";
@@ -36,6 +36,8 @@ type Props = {
   words: readonly [string, string, string];
   /** Background photos, shown one after another; the intro opens on the first. */
   images: readonly { src: string; alt: string; position: string }[];
+  /** Phone-only background photos (portrait). */
+  mobileImages: readonly { src: string; alt: string; position: string }[];
   intro: string;
   /** Photos the title's letters turn into on hover, after the intro. */
   tiles: readonly string[];
@@ -51,10 +53,11 @@ type Props = {
  * On repeat visits in the same session, or with reduced motion, it skips to
  * the final state with a short fade.
  */
-export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Props) {
+export function HeroIntro({ title, words, images, mobileImages, intro, tiles, book, menu }: Props) {
   const root = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
+  const mobileImageRef = useRef<HTMLImageElement>(null);
   const [done, setDone] = useState(false);
   const tileCapable = useTileEffectEnabled();
   const autoTiles = useAutoTileEnabled();
@@ -79,7 +82,7 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
       const skip = played || window.matchMedia(REDUCED_MOTION).matches;
 
       const loaded = new Promise<void>((resolve) => {
-        const img = imageRef.current;
+        const img = isDesktop() ? imageRef.current : mobileImageRef.current;
         if (!img || (img.complete && img.naturalWidth > 0)) return resolve();
         img.addEventListener("load", () => resolve(), { once: true });
         img.addEventListener("error", () => resolve(), { once: true });
@@ -102,7 +105,7 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
       // After the intro, cycle the background photos: each new one fades in
       // over the last while easing out of a slight zoom. Off with reduced motion.
       const startSlideshow = contextSafe!(() => {
-        const slides = q("[data-slide]");
+        const slides = q(`[data-slides="${isDesktop() ? "desktop" : "mobile"}"] [data-slide]`);
         if (slides.length < 2 || window.matchMedia(REDUCED_MOTION).matches) return;
         let current = 0;
         const next = contextSafe!(() => {
@@ -208,26 +211,12 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
       <div data-stage className="absolute inset-0">
         <div data-window className="absolute inset-0 overflow-hidden">
           <div data-media className="absolute inset-0 isolate">
-            {images.map((image, index) => (
-              <div
-                key={image.src}
-                data-slide
-                className="absolute inset-0 will-change-[opacity,transform]"
-                style={{ opacity: index === 0 ? 1 : 0 }}
-              >
-                <Image
-                  ref={index === 0 ? imageRef : undefined}
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  sizes="100vw"
-                  loading="eager"
-                  fetchPriority={index === 0 ? "high" : "low"}
-                  className="object-cover"
-                  style={{ objectPosition: image.position }}
-                />
-              </div>
-            ))}
+            <div data-slides="desktop" className="absolute inset-0 hidden md:block">
+              <Slides images={images} imageRef={imageRef} />
+            </div>
+            <div data-slides="mobile" className="absolute inset-0 md:hidden">
+              <Slides images={mobileImages} imageRef={mobileImageRef} />
+            </div>
           </div>
           {/* ~30% dark overlay for text contrast, with a soft extra fade at the top so
               the blend-mode header renders crisp white over the photo. */}
@@ -291,3 +280,29 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
   );
 }
 
+
+type Slide = { src: string; alt: string; position: string };
+
+/** Stacked background photos; only the first is visible until the slideshow runs. */
+function Slides({ images, imageRef }: { images: readonly Slide[]; imageRef: RefObject<HTMLImageElement | null> }) {
+  return images.map((image, index) => (
+    <div
+      key={image.src}
+      data-slide
+      className="absolute inset-0 will-change-[opacity,transform]"
+      style={{ opacity: index === 0 ? 1 : 0 }}
+    >
+      <Image
+        ref={index === 0 ? imageRef : undefined}
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes="100vw"
+        loading="eager"
+        fetchPriority={index === 0 ? "high" : "low"}
+        className="object-cover"
+        style={{ objectPosition: image.position }}
+      />
+    </div>
+  ));
+}

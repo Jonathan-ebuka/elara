@@ -47,6 +47,12 @@ export const hero = {
       position: "50% 50%",
     },
   ],
+  /** Phone-only hero backgrounds (portrait photos), shown in this order. */
+  mobileBackgrounds: [
+    { src: "/images/photos/m-silhouette.jpg", alt: "Silhouette of a woman in a side stretch against a warm glow", position: "50% 30%" },
+    { src: "/images/photos/m-backbend.jpg", alt: "Three women holding a backbend in low studio light", position: "45% 60%" },
+    { src: "/images/photos/m-sculpt.jpg", alt: "Two women in a sculpt class with hand and ankle weights", position: "50% 50%" },
+  ],
   tiles: [
     "/images/photos/candles-oil.jpg",
     "/images/photos/pilates-class.jpg",
