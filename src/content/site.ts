@@ -33,17 +33,18 @@ export const hero = {
   ],
 } as const;
 
-/** Header links. "Contact" sits separately at the far right. */
-export const nav = [
-  { label: "About", href: "/about" },
-  { label: "Gallery", href: "/#gallery" },
-  { label: "Menu", href: "/menu" },
-] as const;
+/** Site navigation. The header and the phone nav pick from these. */
+export const links = {
+  about: { label: "About", href: "/about" },
+  gallery: { label: "Gallery", href: "/#gallery" },
+  menu: { label: "Menu", href: "/menu" },
+} as const;
 
-export const contact = { label: "Contact", href: "#visit" } as const;
+/** Footer links, in order. */
+export const nav = [links.about, links.gallery, links.menu] as const;
 
-/** Shown next to the local time in the header. */
-export const city = { name: "Lagos", timeZone: "Africa/Lagos" } as const;
+/** Bookings are taken by Instagram message. */
+export const book = { label: "Book", href: site.instagramUrl } as const;
 
 export const about = {
   eyebrow: "About us",

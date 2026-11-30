@@ -53,7 +53,7 @@ export default function AboutPage() {
         </div>
       </PageIntro>
 
-      <section data-section="Approach" className="bg-linen px-5 py-20 sm:px-8 sm:py-28">
+      <section className="bg-linen px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Eyebrow>Approach</Eyebrow>
           <ol className="mt-12">
@@ -70,7 +70,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section data-section="Offerings" className="bg-white px-5 py-20 sm:px-8 sm:py-28">
+      <section className="bg-white px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <Eyebrow>What we offer</Eyebrow>
           <p className="mt-10 text-[26px] leading-[1.18] font-semibold tracking-[-0.025em] text-[#131313] md:text-[36px]">

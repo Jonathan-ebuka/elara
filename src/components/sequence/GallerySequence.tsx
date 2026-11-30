@@ -25,8 +25,6 @@ type Props = {
   focus: { src: string; alt: string };
   marker: { index: string; word: string };
   values: readonly { title: string; text: string }[];
-  /** Pill labels for the gallery and values phases. */
-  labels: { gallery: string; values: string };
 };
 
 /**
@@ -35,14 +33,12 @@ type Props = {
  */
 export function GallerySequence(props: Props) {
   const reduced = useMediaQuery(REDUCED_MOTION);
-  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const { values, labels } = props;
+  const { values } = props;
 
   useEffect(() => {
-    const section = sectionRef.current;
     const stage = stageRef.current;
-    if (reduced || !section || !stage) return;
+    if (reduced || !stage) return;
     gsap.registerPlugin(ScrollTrigger, SplitText);
 
     const valuesAt = GALLERY + ZOOM;
@@ -63,10 +59,6 @@ export function GallerySequence(props: Props) {
             scrub: 1,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              section.dataset.sectionCurrent =
-                self.progress * total >= valuesAt - 0.1 ? labels.values : labels.gallery;
-            },
           },
         });
 
@@ -111,15 +103,13 @@ export function GallerySequence(props: Props) {
       window.removeEventListener("resize", onResize);
       ctx?.revert();
     };
-  }, [reduced, values.length, labels.gallery, labels.values]);
+  }, [reduced, values.length]);
 
   if (reduced) return <StaticSequence {...props} />;
 
   return (
     <section
-      ref={sectionRef}
       id="gallery"
-      data-section={labels.gallery}
       aria-label={props.title}
       className="relative bg-white"
     >

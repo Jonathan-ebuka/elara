@@ -320,7 +320,6 @@ export function Hero({ lines, tiles, cta, note }: Props) {
   return (
     <section
       ref={heroRef}
-      data-section="Welcome"
       className="relative flex min-h-svh flex-col bg-cream px-5 pt-16 sm:px-8"
     >
       <div className="flex flex-1 items-center py-16">
@@ -379,7 +378,7 @@ export function Hero({ lines, tiles, cta, note }: Props) {
         </h1>
       </div>
 
-      <div className="flex flex-col items-start justify-between gap-6 pb-24 sm:flex-row sm:items-end sm:pb-8">
+      <div className="flex flex-col items-start justify-between gap-6 pb-24 sm:flex-row sm:items-end md:pb-8">
         <a
           href={cta.href}
           target="_blank"

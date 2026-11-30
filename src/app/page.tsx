@@ -21,7 +21,6 @@ export default function Home() {
           focus={gallerySequence.focus}
           marker={gallerySequence.marker}
           values={values}
-          labels={{ gallery: "Gallery", values: "Approach" }}
         />
 
         <InvitationBand />

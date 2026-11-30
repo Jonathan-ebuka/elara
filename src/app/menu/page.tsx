@@ -16,7 +16,7 @@ export default function MenuPage() {
         <p className="mt-8 max-w-xl text-xl font-medium tracking-[-0.01em] text-umber">{menu.intro}</p>
       </PageIntro>
 
-      <section data-section="Services" aria-label="Services" className="bg-white px-5 py-16 sm:px-8 sm:py-24">
+      <section aria-label="Services" className="bg-white px-5 py-16 sm:px-8 sm:py-24">
         <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
             <ServiceCard key={service.name} service={service} index={index} />

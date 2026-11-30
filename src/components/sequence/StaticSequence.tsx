@@ -11,11 +11,10 @@ type Props = {
   images: readonly GalleryImage[];
   focus: { src: string; alt: string };
   values: readonly { title: string; text: string }[];
-  labels: { gallery: string; values: string };
 };
 
 /** Reduced-motion version of the gallery sequence: no pinning or parallax, just soft fades. */
-export function StaticSequence({ title, images, focus, values, labels }: Props) {
+export function StaticSequence({ title, images, focus, values }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,7 +34,7 @@ export function StaticSequence({ title, images, focus, values, labels }: Props) 
 
   return (
     <div ref={rootRef}>
-      <section id="gallery" data-section={labels.gallery} className="bg-white px-5 py-24 sm:px-8">
+      <section id="gallery" className="bg-white px-5 py-24 sm:px-8">
         <h2
           data-fade
           className="text-center text-[34px] leading-none font-bold tracking-[-0.045em] uppercase md:text-[48px]"
@@ -66,7 +65,7 @@ export function StaticSequence({ title, images, focus, values, labels }: Props) 
         </div>
       </section>
 
-      <section data-section={labels.values} className="relative overflow-hidden text-white">
+      <section className="relative overflow-hidden text-white">
         <Image src={focus.src} alt={focus.alt} fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative mx-auto grid max-w-6xl gap-14 px-5 py-28 sm:px-8">
