@@ -1,45 +1,22 @@
 import { Gallery } from "@/components/Gallery";
+import { Hero } from "@/components/Hero";
 import { Header } from "@/components/Header";
 import { Monogram } from "@/components/Monogram";
 import { Section } from "@/components/Section";
 import { Wordmark } from "@/components/Wordmark";
-import { about, menu, services, site, visit } from "@/content/site";
+import { about, hero, menu, services, site, visit } from "@/content/site";
 
 export default function Home() {
   return (
     <>
       <Header />
       <main id="top" className="flex-1">
-        <section className="px-5 sm:px-8">
-          <div className="mx-auto flex min-h-[80vh] max-w-6xl flex-col items-center justify-center py-24 text-center">
-            <p className="text-xs uppercase tracking-[0.35em] text-clay">{site.location}</p>
-            <h1 className="mt-8 text-umber">
-              <span className="sr-only">{site.name}</span>
-              <span aria-hidden>
-                <Wordmark large />
-              </span>
-            </h1>
-            <p className="mt-10 max-w-xl font-serif text-2xl italic text-umber sm:text-3xl">
-              {site.tagline}
-            </p>
-            <div className="mt-10 flex flex-wrap justify-center gap-4 text-xs uppercase tracking-[0.2em]">
-              <a
-                href={site.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-full bg-ink px-8 py-4 text-cream transition-colors hover:bg-umber"
-              >
-                {visit.ctaLabel}
-              </a>
-              <a
-                href="#menu"
-                className="rounded-full border border-ink px-8 py-4 transition-colors hover:bg-ink hover:text-cream"
-              >
-                View the menu
-              </a>
-            </div>
-          </div>
-        </section>
+        <Hero
+          lines={hero.lines}
+          tiles={hero.tiles}
+          cta={{ label: visit.ctaLabel, href: site.instagramUrl }}
+          note={`${site.tagline} ${site.location}.`}
+        />
 
         <Section id="about" eyebrow={about.eyebrow} heading={about.heading} className="bg-linen">
           <div className="grid gap-12 md:grid-cols-2">

@@ -14,6 +14,25 @@ export const site = {
     "Elara Haus brings together advanced aesthetics and skin treatments, IV therapy, medical weight management and sculpt classes, all in one welcoming space in the heart of Lekki, Lagos.",
 } as const;
 
+/**
+ * Hero headline and the image tiles its letters turn into on hover.
+ * Each letter is paired with a tile by position, so swapping a file here
+ * changes which picture that letter reveals. Any 7–8 square-ish photos work.
+ */
+export const hero = {
+  lines: ["A little more room", "for yourself"],
+  tiles: [
+    "/images/hero/lounge.jpg",
+    "/images/hero/drip.jpg",
+    "/images/hero/studio.jpg",
+    "/images/hero/recliner.jpg",
+    "/images/hero/tray.jpg",
+    "/images/hero/arch.jpg",
+    "/images/hero/stone.jpg",
+    "/images/hero/towel.jpg",
+  ],
+} as const;
+
 export const nav = [
   { label: "About", href: "#about" },
   { label: "Menu", href: "#menu" },

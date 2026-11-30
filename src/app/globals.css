@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #f4f2ee;
+  --color-cream: #f2f2ee;
   --color-linen: #ebe6de;
   --color-sand: #d8cec1;
   --color-clay: #86725f;
@@ -9,6 +9,7 @@
   --color-ink: #3a2f27;
   --font-sans: var(--font-jost);
   --font-serif: var(--font-cormorant);
+  --font-display: var(--font-instrument);
 }
 
 html {
