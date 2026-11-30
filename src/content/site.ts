@@ -62,9 +62,24 @@ export const menu = {
   intro: "Aesthetic, wellness and fitness offerings.",
 } as const;
 
+export type ServiceCategory = "Fitness" | "Wellness" | "Aesthetics";
+
+/** Which line drawing a service's card shows (see ServiceIllustration). */
+export type ServiceIllustration =
+  | "sculpt"
+  | "iv"
+  | "weight"
+  | "skin"
+  | "injectables"
+  | "laser"
+  | "teeth";
+
 export type Service = {
   name: string;
   description: string;
+  /** Label in the card's top corner. */
+  category: ServiceCategory;
+  illustration: ServiceIllustration;
   /** e.g. "60 min" — optional, shown when set */
   duration?: string;
   /** e.g. "₦25,000" — optional, shown when set */
@@ -74,36 +89,50 @@ export type Service = {
 export const services: Service[] = [
   {
     name: "Sculpt Fitness Classes",
+    category: "Fitness",
+    illustration: "sculpt",
     description:
       "Discover Infrared Sculpt, Red Light Sculpt and HeroBoard classes designed to build strength, improve flexibility and make movement feel good.",
   },
   {
     name: "IV & Peptide Therapy",
+    category: "Wellness",
+    illustration: "iv",
     description:
       "Explore personalised IV hydration, vitamin infusions and medically supervised peptide therapies tailored to your wellness needs.",
   },
   {
     name: "Medical Weight Management",
+    category: "Wellness",
+    illustration: "weight",
     description:
       "Personalised, medically supervised programmes designed to support your weight management goals.",
   },
   {
     name: "Facials & Advanced Skin Treatments",
+    category: "Aesthetics",
+    illustration: "skin",
     description:
       "Personalised facials, Hydrafacials, microneedling, dermaplaning and advanced treatments to refresh and rejuvenate your skin.",
   },
   {
     name: "Botox & Dermal Fillers",
+    category: "Aesthetics",
+    illustration: "injectables",
     description:
       "Soften fine lines, restore volume and enhance your natural features with subtle, personalised treatments.",
   },
   {
     name: "Laser Treatments & Sugar Waxing",
+    category: "Aesthetics",
+    illustration: "laser",
     description:
       "Discover professional laser hair removal, tattoo removal and sugar waxing treatments tailored to your skin and individual needs.",
   },
   {
     name: "Professional Teeth Whitening",
+    category: "Aesthetics",
+    illustration: "teeth",
     description:
       "Brighten your smile with professional whitening treatments designed to reduce stains and enhance your natural smile.",
   },

@@ -23,6 +23,18 @@ function useLocalTime() {
   );
 }
 
+/** True once the page has scrolled a little way from the top. */
+function useScrolled() {
+  return useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("scroll", onChange, { passive: true });
+      return () => window.removeEventListener("scroll", onChange);
+    },
+    () => window.scrollY > 24,
+    () => false,
+  );
+}
+
 /**
  * Fixed header that sits above everything. It is drawn in white with
  * `mix-blend-mode: difference`, so it reads black over light sections and
@@ -31,6 +43,7 @@ function useLocalTime() {
 export function SiteHeader() {
   const time = useLocalTime();
   const pathname = usePathname();
+  const scrolled = useScrolled();
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 text-[13px] font-medium text-white mix-blend-difference">
@@ -69,8 +82,14 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      {/* Phones: the page links sit in a second row under the logo. */}
-      <nav aria-label="Pages" className="flex gap-5 px-5 sm:px-8 md:hidden">
+      {/* Phones: the page links sit in a second row under the logo, shown at
+          the top of the page and tucked away once scrolling starts. */}
+      <nav
+        aria-label="Pages"
+        className={`flex gap-5 px-5 transition-opacity duration-300 sm:px-8 md:hidden ${
+          scrolled ? "invisible opacity-0" : "opacity-100"
+        }`}
+      >
         {nav.map((item) => (
           <Link
             key={item.href}
