@@ -1,8 +1,7 @@
 import { Hero } from "@/components/Hero";
-import { InvitationBand } from "@/components/InvitationBand";
 import { VisitSection } from "@/components/VisitSection";
 import { GallerySequence } from "@/components/sequence/GallerySequence";
-import { book, gallerySequence, hero, site, values } from "@/content/site";
+import { gallerySequence, hero, site, values } from "@/content/site";
 
 export default function Home() {
   return (
@@ -11,8 +10,8 @@ export default function Home() {
         <Hero
           lines={hero.lines}
           tiles={hero.tiles}
-          cta={{ label: book.cta, href: book.href }}
-          note={`${site.tagline} ${site.location}.`}
+          background={hero.background}
+          note={`Aesthetics, beauty, movement and wellness. ${site.location}.`}
         />
 
         <GallerySequence
@@ -23,7 +22,6 @@ export default function Home() {
           values={values}
         />
 
-        <InvitationBand />
         <VisitSection />
       </main>
     </>

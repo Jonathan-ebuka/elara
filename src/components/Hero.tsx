@@ -4,11 +4,12 @@ import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useSyncExternalStore } from "react";
 
 type Props = {
-  /** Headline lines, top to bottom. The first is dark, the rest grey. */
+  /** Headline lines, top to bottom. The first is white, the rest softer. */
   lines: readonly string[];
   /** Image pool. Each character gets `tiles[index % tiles.length]`. */
   tiles: readonly string[];
-  cta: { label: string; href: string };
+  /** Full-bleed photo behind the hero. `position` is the CSS object-position focal point. */
+  background: { src: string; alt: string; position: string };
   note: string;
 };
 
@@ -130,7 +131,7 @@ function paint(char: Char, fontSize: number) {
   char.shadow.style.opacity = String(e);
 }
 
-export function Hero({ lines, tiles, cta, note }: Props) {
+export function Hero({ lines, tiles, background, note }: Props) {
   const enabled = useEffectEnabled();
   const heroRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -320,21 +321,40 @@ export function Hero({ lines, tiles, cta, note }: Props) {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-svh flex-col bg-cream px-5 pt-16 sm:px-8"
+      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-[#2b2622] px-5 pt-16 pb-24 text-white sm:px-8 md:pb-10"
     >
-      <div className="flex flex-1 items-center py-16">
+      <Image
+        src={background.src}
+        alt={background.alt}
+        fill
+        sizes="100vw"
+        loading="eager"
+        fetchPriority="high"
+        className="-z-10 object-cover"
+        style={{ objectPosition: background.position }}
+      />
+      {/* Soft fades at the top and bottom: the bottom one keeps the headline
+          legible, and the top one gives the blend-mode header a dark backdrop
+          so it renders crisp white over the photo. */}
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black/45 to-transparent" />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-black/65 via-black/15 via-45% to-transparent"
+      />
+
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-12">
         <h1
           ref={headingRef}
           aria-label={lines.join(" ")}
           style={{ "--tile-w": `${TILE_WIDTH_EM}em`, "--tile-h": `${TILE_HEIGHT_EM}em` } as CSSProperties}
-          className="text-[9vw] leading-[0.95] font-bold tracking-[-0.035em] uppercase select-none md:text-[8.5vw]"
+          className="text-[8vw] leading-[0.95] font-bold tracking-[-0.035em] uppercase select-none md:text-[5vw]"
         >
           {lines.map((line, lineIndex) => (
             <span
               key={line}
               data-line
               aria-hidden
-              className={`block whitespace-pre ${lineIndex === 0 ? "text-[#131313]" : "text-[#9A9A96]"}`}
+              className={`block whitespace-pre ${lineIndex === 0 ? "text-white" : "text-white/60"}`}
             >
               {Array.from(line, (character) => {
                 const index = charIndex++;
@@ -376,18 +396,7 @@ export function Hero({ lines, tiles, cta, note }: Props) {
             </span>
           ))}
         </h1>
-      </div>
-
-      <div className="flex flex-col items-start justify-between gap-6 pb-24 sm:flex-row sm:items-end md:pb-8">
-        <a
-          href={cta.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-full bg-[#131313] px-6 py-3 text-xs font-medium tracking-[0.06em] text-cream uppercase transition-colors hover:bg-umber"
-        >
-          {cta.label}
-        </a>
-        <p className="max-w-xs text-sm leading-relaxed text-[#73736f] sm:text-right">{note}</p>
+        <p className="max-w-sm text-sm leading-relaxed text-white/80 md:pb-1 md:text-right">{note}</p>
       </div>
     </section>
   );

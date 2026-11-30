@@ -21,9 +21,17 @@ export const site = {
  */
 export const hero = {
   lines: ["A little more room", "for yourself"],
+  background: {
+    src: "/images/photos/yoga-light.jpg",
+    alt: "A woman stretching on a mat in a sunlit room with plant shadows on the wall",
+    // Keeps her in frame when the photo is cropped to a tall phone screen.
+    position: "43% 50%",
+  },
   tiles: [
     "/images/photos/candles-oil.jpg",
+    "/images/photos/pilates-class.jpg",
     "/images/photos/oil-pour.jpg",
+    "/images/photos/step-class.jpg",
     "/images/photos/mats.jpg",
     "/images/photos/arch-walk.jpg",
     "/images/photos/steam-towel.jpg",
@@ -48,7 +56,7 @@ export const nav = [links.about, links.gallery, links.menu] as const;
  * utm_source=website so they can be told apart from Instagram in Splice.
  */
 export const book = {
-  label: "Book",
+  label: "Book now",
   cta: "Book now",
   href: "https://book.withsplice.com/elarahaus/elara-haus?utm_source=website&utm_medium=referral",
 } as const;
@@ -57,11 +65,8 @@ export const about = {
   eyebrow: "About us",
   heading: "What started as a small idea",
   paragraphs: [
-    "Elara Haus began with home visits, offering IV therapy and weight management support. What started as a small idea has grown into a thoughtfully designed space in the heart of Lekki, Lagos.",
-    "Today, Elara Haus brings together advanced aesthetics and skin treatments, IV therapy, medical weight management and sculpt classes, all in one welcoming space.",
-    "We want you to feel comfortable asking questions, talking through what you want and choosing treatments that make sense for you.",
+    "Elara Haus began with home visits for IV therapy and weight management. Today it’s one welcoming space in the heart of Lekki, Lagos.",
   ],
-  closing: "We’re happy to welcome you to Elara Haus!",
 } as const;
 
 export const menu = {
@@ -99,50 +104,43 @@ export const services: Service[] = [
     name: "Sculpt Fitness Classes",
     category: "Fitness",
     illustration: "sculpt",
-    description:
-      "Discover Infrared Sculpt, Red Light Sculpt and HeroBoard classes designed to build strength, improve flexibility and make movement feel good.",
+    description: "Infrared Sculpt, Red Light Sculpt and HeroBoard classes.",
   },
   {
     name: "IV & Peptide Therapy",
     category: "Wellness",
     illustration: "iv",
-    description:
-      "Explore personalised IV hydration, vitamin infusions and medically supervised peptide therapies tailored to your wellness needs.",
+    description: "IV hydration, vitamin infusions and peptide therapies.",
   },
   {
     name: "Medical Weight Management",
     category: "Wellness",
     illustration: "weight",
-    description:
-      "Personalised, medically supervised programmes designed to support your weight management goals.",
+    description: "Personalised, medically supervised programmes.",
   },
   {
     name: "Facials & Advanced Skin Treatments",
     category: "Aesthetics",
     illustration: "skin",
-    description:
-      "Personalised facials, Hydrafacials, microneedling, dermaplaning and advanced treatments to refresh and rejuvenate your skin.",
+    description: "Hydrafacials, microneedling, dermaplaning and more.",
   },
   {
     name: "Botox & Dermal Fillers",
     category: "Aesthetics",
     illustration: "injectables",
-    description:
-      "Soften fine lines, restore volume and enhance your natural features with subtle, personalised treatments.",
+    description: "Subtle, personalised treatments for lines and volume.",
   },
   {
     name: "Laser Treatments & Sugar Waxing",
     category: "Aesthetics",
     illustration: "laser",
-    description:
-      "Discover professional laser hair removal, tattoo removal and sugar waxing treatments tailored to your skin and individual needs.",
+    description: "Laser hair and tattoo removal, and sugar waxing.",
   },
   {
     name: "Professional Teeth Whitening",
     category: "Aesthetics",
     illustration: "teeth",
-    description:
-      "Brighten your smile with professional whitening treatments designed to reduce stains and enhance your natural smile.",
+    description: "Professional whitening for a brighter smile.",
   },
 ];
 
@@ -190,6 +188,8 @@ export const gallerySequence = {
     { src: "/images/photos/treatment-room.jpg", alt: "Treatment room with a plant and warm cove lighting", layer: "near", x: -2, y: 82, width: 19, mobileWidth: 44, aspect: 0.685 },
     { src: "/images/photos/mats.jpg", alt: "Rolled exercise mats", layer: "near", x: 74, y: 170, width: 18, mobileWidth: 44, aspect: 0.666 },
     { src: "/images/photos/arch-walk.jpg", alt: "Guest walking past an arched doorway", layer: "near", x: 33, y: 150, width: 20, mobileWidth: 48, aspect: 0.8, desktopOnly: true },
+    { src: "/images/photos/pilates-class.jpg", alt: "Mat pilates class in warm afternoon light", layer: "near", x: 60, y: 232, width: 24, mobileWidth: 64, aspect: 1.499 },
+    { src: "/images/photos/step-class.jpg", alt: "Step class in silhouette against a warm glow", layer: "mid", x: 50, y: 178, width: 14, mobileWidth: 36, aspect: 1.5 },
   ] satisfies GalleryImage[],
   /** The photo the camera flies into; it then stays as the backdrop for the values. */
   focus: { src: "/images/photos/therapist-silhouette.jpg", alt: "Therapist preparing towels in a softly backlit treatment room" },
@@ -199,24 +199,14 @@ export const gallerySequence = {
 
 /** The three steps of the pinned values section. Wording from the brand's About post. */
 export const values = [
-  {
-    title: "No pressure",
-    text: "We want you to feel comfortable asking questions and talking through what you want. What started as home visits for IV therapy and weight management support has grown into one welcoming space in the heart of Lekki, Lagos.",
-  },
-  {
-    title: "No one-size-fits-all approach",
-    text: "Choose treatments that make sense for you. From personalised facials to medically supervised weight management and peptide therapies, everything is tailored to your skin and individual needs.",
-  },
-  {
-    title: "Just good care",
-    text: "Good care and attention to the little things that make a difference, across advanced aesthetics and skin treatments, IV therapy, medical weight management and sculpt classes.",
-  },
+  { title: "No pressure", text: "Ask questions and talk through what you want." },
+  { title: "No one-size-fits-all approach", text: "Treatments tailored to your skin and individual needs." },
+  { title: "Just good care", text: "Attention to the little things that make a difference." },
 ] as const;
 
 export const visit = {
   eyebrow: "Visit",
   heading: "We’ve been waiting to welcome you",
-  text: "Find us in the heart of Lekki, Lagos. Book your visit online, or message us on Instagram with any questions about treatments and class times.",
   ctaLabel: "Message us on Instagram",
   // Add street address, opening hours and phone here once confirmed.
   details: [{ label: "Location", value: "Lekki, Lagos, Nigeria" }] as {
