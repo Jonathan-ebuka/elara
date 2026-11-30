@@ -8,6 +8,7 @@ import Image from "next/image";
 import { type CSSProperties, useRef, useState } from "react";
 import { INTRO_PLAYED_KEY as PLAYED_KEY, markIntroPlayed } from "@/lib/intro";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
+import { CtaPill } from "./CtaPill";
 import { REDUCED_MOTION } from "@/lib/useMediaQuery";
 import {
   TILE_HEIGHT_EM,
@@ -26,6 +27,9 @@ const SLIDE_FADE = 1.8;
 type Props = {
   /** Headline, one entry per line. */
   title: readonly string[];
+  /** Buttons under the headline. */
+  book: { label: string; href: string };
+  menu: { label: string; href: string };
   /** Tiny labels shown left, centre and right while the photo opens. */
   words: readonly [string, string, string];
   /** Background photos, shown one after another; the intro opens on the first. */
@@ -45,7 +49,7 @@ type Props = {
  * On repeat visits in the same session, or with reduced motion, it skips to
  * the final state with a short fade.
  */
-export function HeroIntro({ title, words, images, intro, tiles }: Props) {
+export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Props) {
   const root = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -175,6 +179,7 @@ export function HeroIntro({ title, words, images, intro, tiles }: Props) {
 
           // 6. Page UI.
           .fromTo(chrome, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.9)
+          .fromTo(q("[data-hero-cta]"), { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 3.95)
           .fromTo(q("[data-scroll-label]"), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 4.0)
           .set(introText, { opacity: 1 }, 4.0)
           .fromTo(lines, { opacity: 0.15 }, { opacity: 1, duration: 0.4, stagger: 0.1, ease: "power2.out" }, 4.0);
@@ -265,6 +270,10 @@ export function HeroIntro({ title, words, images, intro, tiles }: Props) {
               />
             </span>
           </h1>
+          <div data-hero-cta data-intro-hide className="mt-8 flex flex-wrap justify-center gap-3 md:mt-10">
+            <CtaPill label={book.label} href={book.href} external />
+            <CtaPill label={menu.label} href={menu.href} variant="outline" />
+          </div>
         </div>
 
         <div className="absolute inset-x-4 bottom-24 flex items-end justify-between gap-6 sm:inset-x-8 md:bottom-7">
