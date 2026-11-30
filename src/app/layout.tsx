@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
+import { SectionPill } from "@/components/SectionPill";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -25,7 +29,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${interTight.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <SmoothScroll />
+        <SiteHeader />
+        {children}
+        <SectionPill />
+      </body>
     </html>
   );
 }

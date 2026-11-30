@@ -11,7 +11,10 @@ type Props = {
 
 export function Section({ id, eyebrow, heading, children, className = "" }: Props) {
   return (
-    <section id={id} className={`scroll-mt-20 px-5 py-20 sm:px-8 sm:py-28 ${className}`}>
+    <section
+      id={id}
+      data-section={eyebrow}
+      className={`scroll-mt-16 px-5 py-20 sm:px-8 sm:py-28 ${className}`}>
       <div className="mx-auto max-w-6xl">
         <Eyebrow>{eyebrow}</Eyebrow>
         <h2 className="mt-6 max-w-4xl text-5xl leading-[0.95] font-bold tracking-[-0.035em] uppercase sm:text-7xl">
