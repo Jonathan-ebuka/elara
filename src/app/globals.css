@@ -80,3 +80,23 @@ body:has([data-hero-intro][data-state="pending"]) [data-site-chrome] {
 .js [data-reveal] {
   visibility: hidden;
 }
+
+/* Hero scroll cue: a soft light sliding down a thin line. */
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  70%,
+  100% {
+    transform: translateY(200%);
+  }
+}
+.scroll-cue-light {
+  animation: scroll-cue 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-light {
+    animation: none;
+    transform: translateY(50%);
+  }
+}

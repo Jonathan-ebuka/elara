@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import Image from "next/image";
-import { type CSSProperties, useRef, useState } from "react";
+import { type CSSProperties, useRef, useState, useSyncExternalStore } from "react";
 import { INTRO_PLAYED_KEY as PLAYED_KEY, markIntroPlayed } from "@/lib/intro";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
 import { CtaPill } from "./CtaPill";
@@ -280,14 +280,9 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
           </div>
         </div>
 
-        <div className="absolute inset-x-4 bottom-24 flex items-end justify-between gap-6 sm:inset-x-8 md:bottom-7">
-          <p
-            data-scroll-label
-            data-intro-hide
-            className="hidden text-[11px] font-medium tracking-[0.12em] uppercase md:block"
-          >
-            Scroll down
-          </p>
+        <ScrollCue />
+
+        <div className="absolute inset-x-4 bottom-24 flex items-end justify-between gap-6 sm:inset-x-8 md:bottom-7 md:justify-end">
           <div className="flex flex-col items-start gap-5 md:items-end">
             <p data-intro-text data-intro-hide className="max-w-[270px] text-[14px] leading-[1.5] md:text-right">
               {intro}
@@ -296,5 +291,44 @@ export function HeroIntro({ title, words, images, intro, tiles, book, menu }: Pr
         </div>
       </div>
     </section>
+  );
+}
+
+/** True once the page has scrolled a little way from the top. */
+function useScrolledAway() {
+  return useSyncExternalStore(
+    (onChange) => {
+      window.addEventListener("scroll", onChange, { passive: true });
+      return () => window.removeEventListener("scroll", onChange);
+    },
+    () => window.scrollY > 40,
+    () => false,
+  );
+}
+
+/**
+ * A quiet hint that the page continues: a tiny "Scroll" label over a thin
+ * line with a soft light sliding down it. Centred at the bottom on desktop,
+ * bottom-right on phones (clear of the intro text and nav pill). Fades in
+ * with the intro and away once the visitor starts scrolling.
+ */
+function ScrollCue() {
+  const scrolled = useScrolledAway();
+  return (
+    <div
+      data-scroll-label
+      data-intro-hide
+      aria-hidden
+      className="pointer-events-none absolute right-5 bottom-[7.5rem] sm:right-8 md:right-auto md:bottom-7 md:left-1/2 md:-translate-x-1/2"
+    >
+      <div
+        className={`flex flex-col items-center gap-2.5 transition-opacity duration-700 ${scrolled ? "opacity-0" : "opacity-100"}`}
+      >
+        <span className="text-[10px] font-medium tracking-[0.18em] text-[#EDE9E3]/80 uppercase">Scroll</span>
+        <span className="relative block h-10 w-px overflow-hidden bg-[#EDE9E3]/25 md:h-12">
+          <span className="scroll-cue-light absolute inset-x-0 top-0 block h-1/2 bg-gradient-to-b from-transparent via-[#EDE9E3] to-transparent" />
+        </span>
+      </div>
+    </div>
   );
 }
