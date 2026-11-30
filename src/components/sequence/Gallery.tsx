@@ -7,8 +7,8 @@ import type { GalleryImage, GalleryLayer } from "@/content/site";
 export const LAYER_TRAVEL: Record<GalleryLayer, number> = { far: -45, mid: -100, near: -170 };
 
 /**
- * Stacking, back to front: far images, mid images, the title, mid images
- * flagged `overTitle`, then near images. Each group is one moving layer.
+ * Image stacking, back to front: far images, mid images, mid images flagged
+ * `overTitle`, then near images. Each group is one moving layer.
  */
 const GROUPS = [
   { key: "far", layer: "far", z: 1 },
@@ -17,7 +17,12 @@ const GROUPS = [
   { key: "near", layer: "near", z: 5 },
 ] as const;
 
-const TITLE_Z = 3;
+/**
+ * The title sits above every image and is drawn white with
+ * `mix-blend-mode: difference`, so it reads black on the white background and
+ * inverts over whatever photo passes beneath it: always legible, never boxed.
+ */
+const TITLE_Z = 6;
 
 const SIZES: Record<GalleryLayer, string> = {
   far: "(min-width: 768px) 10vw, 22vw",
@@ -77,12 +82,12 @@ export function Gallery({ title, images }: Props) {
       ))}
 
       <div
-        className="pointer-events-none absolute inset-0 grid place-items-center px-5"
+        className="pointer-events-none absolute inset-0 grid place-items-center px-5 mix-blend-difference"
         style={{ zIndex: TITLE_Z }}
       >
         <h2
           data-gallery-title
-          className="text-[34px] leading-none font-bold tracking-[-0.045em] text-[#131313] uppercase will-change-[opacity] md:text-[48px]"
+          className="text-[34px] leading-none font-bold tracking-[-0.045em] text-white uppercase will-change-[opacity] md:text-[48px]"
         >
           {title}
           <sup className="ml-1 align-super text-[0.38em] font-medium tracking-normal">
@@ -111,6 +116,7 @@ export function buildGallery(
   }
 
   const title = stage.querySelector("[data-gallery-title]");
-  tl.fromTo(title, { opacity: 1 }, { opacity: 0.35, duration: duration * 0.45, ease: "none" }, duration * 0.3)
-    .to(title, { opacity: 0, duration: duration * 0.25, ease: "none" }, duration * 0.75);
+  // Full strength while most images pass beneath it, then grey, then gone.
+  tl.fromTo(title, { opacity: 1 }, { opacity: 0.35, duration: duration * 0.3, ease: "none" }, duration * 0.5)
+    .to(title, { opacity: 0, duration: duration * 0.2, ease: "none" }, duration * 0.8);
 }
