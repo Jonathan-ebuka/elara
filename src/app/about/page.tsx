@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const photos = [
-  { src: "/images/gallery/recliner.jpg", alt: "IV lounge recliner with a sherpa throw", aspect: 1.26 },
-  { src: "/images/gallery/plant.jpg", alt: "Plant against a softly lit wall", aspect: 0.94 },
-  { src: "/images/gallery/tray.jpg", alt: "Brass tray with treatment supplies", aspect: 1.77 },
+  { src: "/images/photos/treatment-room.jpg", alt: "Treatment room with a plant and warm cove lighting" },
+  { src: "/images/photos/arch-walk.jpg", alt: "Guest walking past an arched doorway" },
+  { src: "/images/photos/candles-oil.jpg", alt: "Candles, a dropper bottle and a folded towel on a wooden tray" },
 ];
 
 const number = (index: number) => `(${String(index + 1).padStart(2, "0")})`;
@@ -32,13 +32,13 @@ export default function AboutPage() {
               <div
                 key={photo.src}
                 className={`relative overflow-hidden rounded-[3px] ${index === 0 ? "col-span-2" : ""}`}
-                style={{ aspectRatio: index === 0 ? photo.aspect : 0.9 }}
+                style={{ aspectRatio: index === 0 ? 0.8 : 0.75 }}
               >
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(min-width: 768px) 40vw, 90vw"
+                  sizes={index === 0 ? "(min-width: 768px) 40vw, 90vw" : "(min-width: 768px) 20vw, 45vw"}
                   className="object-cover"
                 />
               </div>

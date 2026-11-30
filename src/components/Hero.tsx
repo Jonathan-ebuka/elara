@@ -364,7 +364,7 @@ export function Hero({ lines, tiles, cta, note }: Props) {
                           src={tiles[index % tiles.length]}
                           alt=""
                           fill
-                          sizes="(min-width: 768px) 7vw, 8vw"
+                          sizes="(min-width: 768px) 8vw, 10vw"
                           loading="eager"
                           draggable={false}
                           className="rounded-[7px] object-cover"

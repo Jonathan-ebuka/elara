@@ -22,14 +22,14 @@ export const site = {
 export const hero = {
   lines: ["A little more room", "for yourself"],
   tiles: [
-    "/images/hero/lounge.jpg",
-    "/images/hero/drip.jpg",
-    "/images/hero/studio.jpg",
-    "/images/hero/recliner.jpg",
-    "/images/hero/tray.jpg",
-    "/images/hero/arch.jpg",
-    "/images/hero/stone.jpg",
-    "/images/hero/towel.jpg",
+    "/images/photos/candles-oil.jpg",
+    "/images/photos/oil-pour.jpg",
+    "/images/photos/mats.jpg",
+    "/images/photos/arch-walk.jpg",
+    "/images/photos/steam-towel.jpg",
+    "/images/photos/reformer-weights.jpg",
+    "/images/photos/treatment-room.jpg",
+    "/images/photos/ball-pose.jpg",
   ],
 } as const;
 
@@ -136,28 +136,26 @@ export type GalleryImage = {
  * The floating gallery that opens the scroll sequence, the image it zooms
  * into, and the values shown over that image.
  *
- * The photos are interim crops from the brand's Instagram posts. Swap each
- * `src` (and its `aspect`) for real photography; positions can stay.
+ * To change a photo, swap its `src` and set `aspect` to the new file's
+ * width ÷ height; positions can stay.
  */
 export const gallerySequence = {
   title: "Inside the Haus",
   images: [
-    { src: "/images/gallery/shelf.jpg", alt: "Dumbbells on a wooden studio shelf", layer: "far", x: 7, y: 12, width: 10, mobileWidth: 22, aspect: 3.33 },
-    { src: "/images/gallery/vials.jpg", alt: "Two vials on a linen cloth", layer: "far", x: 78, y: 14, width: 8, mobileWidth: 20, aspect: 2.62 },
-    { src: "/images/gallery/towel.jpg", alt: "Folded white towel", layer: "far", x: 56, y: 80, width: 8, mobileWidth: 20, aspect: 1.64 },
-    { src: "/images/gallery/chair.jpg", alt: "Lounge chair with wooden arms", layer: "far", x: 20, y: 104, width: 10, mobileWidth: 22, aspect: 3.14, desktopOnly: true },
-    { src: "/images/gallery/glove.jpg", alt: "Gloved hand during a treatment", layer: "far", x: 88, y: 118, width: 7, mobileWidth: 18, aspect: 1.44, desktopOnly: true },
-    { src: "/images/gallery/plant.jpg", alt: "Plant against a softly lit wall", layer: "mid", x: 14, y: 44, width: 13, mobileWidth: 30, aspect: 0.94 },
-    { src: "/images/gallery/tray.jpg", alt: "Brass tray with treatment supplies", layer: "mid", x: 68, y: 34, width: 15, mobileWidth: 32, aspect: 1.77, overTitle: true },
-    { src: "/images/gallery/lounge.jpg", alt: "Armchair in the lounge", layer: "mid", x: 76, y: 126, width: 13, mobileWidth: 30, aspect: 1.39, desktopOnly: true },
-    { src: "/images/gallery/syringe.jpg", alt: "Syringe resting on a stone tray", layer: "mid", x: 6, y: 150, width: 15, mobileWidth: 32, aspect: 2.12, overTitle: true, desktopOnly: true },
-    { src: "/images/gallery/window.jpg", alt: "Arched window beside a sofa", layer: "mid", x: 31, y: 150, width: 5, mobileWidth: 12, aspect: 0.19, desktopOnly: true },
-    { src: "/images/gallery/recliner.jpg", alt: "IV lounge recliner with a sherpa throw", layer: "near", x: -3, y: 86, width: 24, mobileWidth: 46, aspect: 1.26 },
-    { src: "/images/gallery/throw.jpg", alt: "Sherpa throw over a cream recliner", layer: "near", x: 72, y: 176, width: 22, mobileWidth: 46, aspect: 1.22 },
-    { src: "/images/gallery/arch.jpg", alt: "The sculpt studio's lit arch", layer: "near", x: 34, y: 250, width: 27, mobileWidth: 56, aspect: 2.2, desktopOnly: true },
+    { src: "/images/photos/face-massage.jpg", alt: "Head massage on a treatment bed", layer: "far", x: 8, y: 10, width: 8, mobileWidth: 20, aspect: 0.669 },
+    { src: "/images/photos/candle-room.jpg", alt: "Candlelit treatment room with rolled towels", layer: "far", x: 80, y: 12, width: 8, mobileWidth: 20, aspect: 0.667 },
+    { src: "/images/photos/steam-towel.jpg", alt: "Warm towel pressed on the back during a treatment", layer: "far", x: 64, y: 78, width: 7, mobileWidth: 18, aspect: 0.668 },
+    { src: "/images/photos/candles-oil.jpg", alt: "Candles, a dropper bottle and a folded towel on a wooden tray", layer: "mid", x: 15, y: 40, width: 12, mobileWidth: 30, aspect: 0.716 },
+    { src: "/images/photos/oil-pour.jpg", alt: "Warm oil poured onto the back during a massage", layer: "mid", x: 67, y: 28, width: 13, mobileWidth: 32, aspect: 0.8, overTitle: true },
+    { src: "/images/photos/reformer-weights.jpg", alt: "Light hand weights on a reformer in the sun", layer: "mid", x: 76, y: 120, width: 12, mobileWidth: 30, aspect: 0.75, desktopOnly: true },
+    { src: "/images/photos/reformer-pose.jpg", alt: "Reformer pilates pose", layer: "mid", x: 6, y: 145, width: 12, mobileWidth: 30, aspect: 0.75, overTitle: true, desktopOnly: true },
+    { src: "/images/photos/ball-pose.jpg", alt: "Sculpt class leg lift with a small ball", layer: "mid", x: 27, y: 150, width: 11, mobileWidth: 28, aspect: 0.764, desktopOnly: true },
+    { src: "/images/photos/treatment-room.jpg", alt: "Treatment room with a plant and warm cove lighting", layer: "near", x: -2, y: 82, width: 19, mobileWidth: 44, aspect: 0.685 },
+    { src: "/images/photos/mats.jpg", alt: "Rolled exercise mats", layer: "near", x: 74, y: 170, width: 18, mobileWidth: 44, aspect: 0.666 },
+    { src: "/images/photos/arch-walk.jpg", alt: "Guest walking past an arched doorway", layer: "near", x: 36, y: 250, width: 20, mobileWidth: 48, aspect: 0.8, desktopOnly: true },
   ] satisfies GalleryImage[],
   /** The photo the camera flies into; it then stays as the backdrop for the values. */
-  focus: { src: "/images/gallery/focus.jpg", alt: "The sculpt studio's arch, dimly lit" },
+  focus: { src: "/images/photos/therapist-silhouette.jpg", alt: "Therapist preparing towels in a softly backlit treatment room" },
   /** Labels on the hairline that appears over the zoomed image. */
   marker: { index: "02", word: "Approach" },
 };

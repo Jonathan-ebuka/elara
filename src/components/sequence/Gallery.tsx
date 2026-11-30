@@ -22,7 +22,7 @@ const TITLE_Z = 3;
 const SIZES: Record<GalleryLayer, string> = {
   far: "(min-width: 768px) 10vw, 22vw",
   mid: "(min-width: 768px) 16vw, 32vw",
-  near: "(min-width: 768px) 28vw, 56vw",
+  near: "(min-width: 768px) 22vw, 50vw",
 };
 
 type Props = { title: string; images: readonly GalleryImage[] };

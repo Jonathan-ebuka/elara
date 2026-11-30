@@ -28,7 +28,7 @@ Every animation is tied to scroll position, so it reverses when scrolling back u
 
 ## Adding photos
 
-The gallery photos, the zoom photo and the hero tiles are interim crops from the brand's Instagram posts. To replace them, put new files in `public/images/` and update the paths in `src/content/site.ts`:
+Photos live in `public/images/photos/`. To change one, add the new file there and update its path in `src/content/site.ts` (or `src/app/about/page.tsx` for the About page photos):
 
 - `gallerySequence.images` — each entry has a position, size and depth layer; set `aspect` to the new image's width ÷ height.
 - `gallerySequence.focus` — the photo the gallery zooms into. It fills the screen, so use a large one.
