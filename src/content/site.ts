@@ -25,12 +25,28 @@ export const hero = {
   /** Tiny labels shown while the photo opens. */
   words: ["Aesthetics", "Wellness", "Movement"],
   intro: "A little more room for yourself. Aesthetics, beauty, movement and wellness in Lekki, Lagos.",
-  background: {
-    src: "/images/photos/yoga-light.jpg",
-    alt: "A woman stretching on a mat in a sunlit room with plant shadows on the wall",
-    // Keeps her in frame when the photo is cropped to a tall phone screen.
-    position: "43% 50%",
-  },
+  /**
+   * Hero background slideshow, in order. The intro opens on the first one.
+   * `position` is the focal point kept in frame when the photo is cropped,
+   * e.g. to a tall phone screen.
+   */
+  backgrounds: [
+    {
+      src: "/images/photos/yoga-light.jpg",
+      alt: "A woman stretching on a mat in a sunlit room with plant shadows on the wall",
+      position: "43% 50%",
+    },
+    {
+      src: "/images/photos/meditation.jpg",
+      alt: "A woman meditating on a mat facing tall windows and a tree",
+      position: "50% 50%",
+    },
+    {
+      src: "/images/photos/step-class.jpg",
+      alt: "Step class in silhouette against a warm glow",
+      position: "50% 50%",
+    },
+  ],
   tiles: [
     "/images/photos/candles-oil.jpg",
     "/images/photos/pilates-class.jpg",

@@ -22,13 +22,17 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 const PLAYED_KEY = "elara:intro-played";
 /** Side margin of the title, in px. */
 const TITLE_MARGIN = 16;
+/** Background slideshow: seconds each photo is shown, and the crossfade length. */
+const SLIDE_HOLD = 6;
+const SLIDE_FADE = 1.8;
 
 type Props = {
   /** Brand name; each entry is one line on phones, one row on desktop. */
   title: readonly string[];
   /** Tiny labels shown left, centre and right while the photo opens. */
   words: readonly [string, string, string];
-  image: { src: string; alt: string; position: string };
+  /** Background photos, shown one after another; the intro opens on the first. */
+  images: readonly { src: string; alt: string; position: string }[];
   intro: string;
   cta: { label: string; href: string };
   /** Photos the title's letters turn into on hover, after the intro. */
@@ -45,7 +49,7 @@ type Props = {
  * On repeat visits in the same session, or with reduced motion, it skips to
  * the final state with a short fade.
  */
-export function HeroIntro({ title, words, image, intro, cta, tiles }: Props) {
+export function HeroIntro({ title, words, images, intro, cta, tiles }: Props) {
   const root = useRef<HTMLElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -104,6 +108,31 @@ export function HeroIntro({ title, words, image, intro, cta, tiles }: Props) {
         } catch {}
         setDone(true);
         ScrollTrigger.refresh();
+        startSlideshow();
+      });
+
+      // After the intro, cycle the background photos: each new one fades in
+      // over the last while easing out of a slight zoom. Off with reduced motion.
+      const startSlideshow = contextSafe!(() => {
+        const slides = q("[data-slide]");
+        if (slides.length < 2 || window.matchMedia(REDUCED_MOTION).matches) return;
+        let current = 0;
+        const next = contextSafe!(() => {
+          const previous = current;
+          current = (current + 1) % slides.length;
+          slides.forEach((slide, i) => {
+            slide.style.zIndex = i === current ? "2" : i === previous ? "1" : "0";
+          });
+          gsap.fromTo(slides[current], { opacity: 0 }, { opacity: 1, duration: SLIDE_FADE, ease: "power2.inOut" });
+          gsap.fromTo(
+            slides[current],
+            { scale: 1.08 },
+            { scale: 1, duration: SLIDE_HOLD + SLIDE_FADE, ease: "power1.out" },
+          );
+          gsap.set(slides[previous], { opacity: 0, delay: SLIDE_FADE });
+          gsap.delayedCall(SLIDE_HOLD, next);
+        });
+        gsap.delayedCall(SLIDE_HOLD, next);
       });
 
       const run = contextSafe!(() => {
@@ -194,18 +223,27 @@ export function HeroIntro({ title, words, image, intro, cta, tiles }: Props) {
     >
       <div data-stage className="absolute inset-0">
         <div data-window className="absolute inset-0 overflow-hidden">
-          <div data-media className="absolute inset-0">
-            <Image
-              ref={imageRef}
-              src={image.src}
-              alt={image.alt}
-              fill
-              sizes="100vw"
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover"
-              style={{ objectPosition: image.position }}
-            />
+          <div data-media className="absolute inset-0 isolate">
+            {images.map((image, index) => (
+              <div
+                key={image.src}
+                data-slide
+                className="absolute inset-0 will-change-[opacity,transform]"
+                style={{ opacity: index === 0 ? 1 : 0 }}
+              >
+                <Image
+                  ref={index === 0 ? imageRef : undefined}
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  sizes="100vw"
+                  loading="eager"
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  className="object-cover"
+                  style={{ objectPosition: image.position }}
+                />
+              </div>
+            ))}
           </div>
           {/* ~30% dark overlay for text contrast, with a soft extra fade at the top so
               the blend-mode header renders crisp white over the photo. */}
