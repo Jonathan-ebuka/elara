@@ -51,7 +51,7 @@ export default function MenuPage() {
         </div>
       </section>
 
-      <VisitSection />
+      <VisitSection hideTextOnMobile hideTextOnDesktop />
     </main>
   );
 }

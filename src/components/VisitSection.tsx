@@ -8,13 +8,29 @@ import { Eyebrow } from "./Eyebrow";
  * touch on the left, and the invitation card with the booking button on the
  * right.
  */
-export function VisitSection() {
+export function VisitSection({
+  hideTextOnMobile = false,
+  hideTextOnDesktop = false,
+}: {
+  /** Show only the invitation card on phones. */
+  hideTextOnMobile?: boolean;
+  /** Show only the invitation card, centred, on tablet and desktop. */
+  hideTextOnDesktop?: boolean;
+} = {}) {
   const location = visit.details.find((detail) => detail.label === "Location")?.value;
 
   return (
     <section id="visit" className="scroll-mt-16 px-5 py-20 sm:px-8 sm:py-28">
-      <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-6">
-        <div className="flex flex-col justify-between gap-10 md:py-2">
+      <div
+        className={`mx-auto grid max-w-6xl gap-4 md:gap-6 ${
+          hideTextOnDesktop ? "md:max-w-xl md:grid-cols-1" : "md:grid-cols-2"
+        }`}
+      >
+        <div
+          className={`flex-col justify-between gap-10 md:py-2 ${hideTextOnMobile ? "hidden" : "flex"} ${
+            hideTextOnDesktop ? "md:hidden" : "md:flex"
+          }`}
+        >
           <div>
             <Eyebrow>{visit.eyebrow}</Eyebrow>
             <h2 className="mt-6 text-5xl leading-[0.95] font-bold tracking-[-0.035em] uppercase lg:text-6xl">

@@ -83,7 +83,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <VisitSection />
+      <VisitSection hideTextOnMobile />
     </main>
   );
 }

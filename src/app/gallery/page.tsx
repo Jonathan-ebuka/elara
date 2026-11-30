@@ -20,7 +20,7 @@ export default function GalleryPage() {
       <section aria-label="Photos" className="bg-cream px-2 pb-20 sm:px-3 md:pb-28">
         <PhotoGrid photos={galleryPage} />
       </section>
-      <VisitSection />
+      <VisitSection hideTextOnMobile />
     </main>
   );
 }
