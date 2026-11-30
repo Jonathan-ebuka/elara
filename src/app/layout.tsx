@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Anton, Inter_Tight } from "next/font/google";
 import { MobileNav } from "@/components/MobileNav";
 import { PageTransition } from "@/components/PageTransition";
 import { ScrollReveals } from "@/components/ScrollReveals";
@@ -9,6 +9,12 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { site } from "@/content/site";
 import "lenis/dist/lenis.css";
 import "./globals.css";
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+});
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -33,7 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${interTight.variable} h-full antialiased`}
+      className={`${interTight.variable} ${anton.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
