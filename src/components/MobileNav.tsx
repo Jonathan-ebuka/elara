@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { book, links } from "@/content/site";
+import { RollText } from "./RollText";
 
 /**
  * Phone navigation: a black pill fixed at the bottom centre with About, Menu
@@ -22,13 +23,13 @@ export function MobileNav() {
               key={item.href}
               href={item.href}
               aria-current={current ? "page" : undefined}
-              className={`px-2.5 py-2 transition-colors ${current ? "text-white" : "text-white/70"}`}
+              className={`roll-host px-2.5 py-2 transition-colors ${current ? "text-white" : "text-white/70"}`}
             >
               {/* Brackets always take their space so the pill doesn't change width. */}
               <span aria-hidden className={current ? "text-white/40" : "text-transparent"}>
                 [
               </span>{" "}
-              {item.label}{" "}
+              <RollText>{item.label}</RollText>{" "}
               <span aria-hidden className={current ? "text-white/40" : "text-transparent"}>
                 ]
               </span>
@@ -39,9 +40,10 @@ export function MobileNav() {
           href={book.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-1 flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 transition-colors hover:bg-white/15"
+          className="roll-host group ml-1 flex items-center gap-2.5 rounded-full bg-white/10 px-4 py-2 transition-[background-color,transform] duration-300 hover:bg-white/15 active:scale-[0.96]"
         >
-          {book.label} <span aria-hidden>+</span>
+          <RollText>{book.label}</RollText>
+          <span aria-hidden className="transition-transform duration-300 group-hover:rotate-90">+</span>
         </a>
       </div>
     </nav>

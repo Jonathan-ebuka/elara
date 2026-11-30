@@ -34,7 +34,7 @@ export default function AboutPage() {
     <main id="top" className="flex-1">
       <PageIntro eyebrow={about.eyebrow} heading={about.heading}>
         <div className="mt-14 grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:col-span-7">
+          <div data-reveal="image" data-reveal-delay="0.2" className="relative aspect-[4/5] overflow-hidden rounded-[3px] md:col-span-7">
             <Image
               src="/images/photos/treatment-room.jpg"
               alt="Treatment room with a plant and warm cove lighting"
@@ -43,7 +43,7 @@ export default function AboutPage() {
               className="object-cover"
             />
           </div>
-          <div className="md:col-span-4 md:col-start-9">
+          <div data-reveal="up" data-reveal-delay="0.4" className="md:col-span-4 md:col-start-9">
             {about.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-lg leading-relaxed text-umber">
                 {paragraph}
@@ -54,10 +54,10 @@ export default function AboutPage() {
       </PageIntro>
 
       <section aria-label="Inside Elara Haus" className="bg-cream px-5 pb-20 sm:px-8 sm:pb-28">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4">
+        <div data-reveal="stagger" className="mx-auto grid max-w-6xl grid-cols-2 gap-3 md:grid-cols-4">
           {mosaic.map((photo) => (
             <div key={photo.src} className={`relative overflow-hidden rounded-[3px] ${photo.className}`}>
-              <Image src={photo.src} alt={photo.alt} fill sizes={photo.sizes} className="object-cover" />
+              <Image src={photo.src} alt={photo.alt} fill sizes={photo.sizes} className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.04]" />
             </div>
           ))}
         </div>
@@ -65,8 +65,10 @@ export default function AboutPage() {
 
       <section className="bg-linen px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-6xl">
-          <Eyebrow>Approach</Eyebrow>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          <div data-reveal="up">
+            <Eyebrow>Approach</Eyebrow>
+          </div>
+          <ol data-reveal="stagger" className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {values.map((value, index) => (
               <li key={value.title} className="border-t border-sand pt-6">
                 <p className="text-sm font-medium text-clay">{number(index)}</p>
@@ -77,7 +79,7 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-          <div className="mt-14">
+          <div data-reveal="up" className="mt-14">
             <MoreLink href="/menu">View the menu</MoreLink>
           </div>
         </div>

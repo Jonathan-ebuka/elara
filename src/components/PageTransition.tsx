@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { links } from "@/content/site";
 import { markIntroPlayed } from "@/lib/intro";
 import { Monogram } from "./Brand";
+import { UNCOVERED_EVENT } from "./ScrollReveals";
 
 /** How long the cover takes to fade in or out, in ms. */
 const FADE_MS = 350;
@@ -66,6 +67,7 @@ export function PageTransition() {
 
       event.preventDefault();
       markIntroPlayed();
+      document.documentElement.dataset.covered = "1";
       navigation.current = { startedAt: performance.now() };
       setVisible(true);
       window.setTimeout(() => router.push(url.pathname + url.search + url.hash), FADE_MS);
@@ -87,7 +89,10 @@ export function PageTransition() {
         Promise.race([aboveTheFoldImages(), wait(MAX_WAIT_MS)]),
         wait(Math.max(0, MIN_SPIN_MS - elapsed)),
       ]).then(() => {
-        if (!cancelled) setVisible(false);
+        if (cancelled) return;
+        setVisible(false);
+        delete document.documentElement.dataset.covered;
+        window.dispatchEvent(new Event(UNCOVERED_EVENT));
       });
     });
     return () => {

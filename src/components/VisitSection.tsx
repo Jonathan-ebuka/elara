@@ -32,22 +32,24 @@ export function VisitSection({
           }`}
         >
           <div>
-            <Eyebrow>{visit.eyebrow}</Eyebrow>
-            <h2 className="mt-6 text-5xl leading-[0.95] font-bold tracking-[-0.035em] uppercase lg:text-6xl">
+            <div data-reveal="up">
+              <Eyebrow>{visit.eyebrow}</Eyebrow>
+            </div>
+            <h2 data-reveal="lines" className="mt-6 text-5xl leading-[0.95] font-bold tracking-[-0.035em] uppercase lg:text-6xl">
               {visit.heading}
             </h2>
-            <p className="mt-6 max-w-sm text-lg leading-relaxed text-umber">{visit.questions}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <p data-reveal="up" data-reveal-delay="0.2" className="mt-6 max-w-sm text-lg leading-relaxed text-umber">{visit.questions}</p>
+            <div data-reveal="up" data-reveal-delay="0.3" className="mt-7 flex flex-wrap gap-3">
               <CtaPill label="WhatsApp" href={whatsapp.href} external variant="solid-dark" />
               <CtaPill label="Instagram" href={site.instagramUrl} external variant="outline-dark" />
             </div>
           </div>
-          {location && <p className="text-sm font-medium tracking-[0.04em] text-clay uppercase">{location}</p>}
+          {location && <p data-reveal="up" className="text-sm font-medium tracking-[0.04em] text-clay uppercase">{location}</p>}
         </div>
 
-        <div className="flex min-h-[420px] flex-col items-center justify-between gap-10 rounded-[10px] bg-umber p-6 text-center text-cream sm:p-8">
+        <div data-reveal="up" data-reveal-delay="0.15" className="flex min-h-[420px] flex-col items-center justify-between gap-10 rounded-[10px] bg-umber p-6 text-center text-cream sm:p-8">
           <Monogram className="w-8" />
-          <p className="max-w-md text-3xl leading-[1] font-bold tracking-[-0.035em] uppercase lg:text-4xl">
+          <p data-reveal="lines" data-reveal-delay="0.35" className="max-w-md text-3xl leading-[1] font-bold tracking-[-0.035em] uppercase lg:text-4xl">
             {site.invitation}
           </p>
           <CtaPill label={book.cta} href={book.href} external />

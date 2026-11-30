@@ -21,21 +21,21 @@ export default function MenuPage() {
   return (
     <main id="top" className="flex-1">
       <PageIntro eyebrow={menu.eyebrow} heading={menu.heading}>
-        <p className="mt-8 max-w-xl text-xl font-medium tracking-[-0.01em] text-umber">{menu.intro}</p>
+        <p data-reveal="up" data-reveal-delay="0.3" className="mt-8 max-w-xl text-xl font-medium tracking-[-0.01em] text-umber">{menu.intro}</p>
       </PageIntro>
 
       <section aria-label="Studio" className="bg-cream px-5 pb-16 sm:px-8 sm:pb-24">
-        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-3">
+        <div data-reveal="stagger" data-reveal-delay="0.2" className="mx-auto grid max-w-6xl grid-cols-3 gap-3">
           {strip.map((photo) => (
             <div key={photo.src} className="relative aspect-[3/4] overflow-hidden rounded-[3px]">
-              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1152px) 380px, 33vw" className="object-cover" />
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1152px) 380px, 33vw" className="object-cover transition-transform duration-1000 ease-out hover:scale-[1.04]" />
             </div>
           ))}
         </div>
       </section>
 
       <section aria-label="Services" className="bg-white px-5 py-16 sm:px-8 sm:py-24">
-        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div data-reveal="stagger" className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => (
             <ServiceCard key={service.name} service={service} index={index} />
           ))}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { book, links } from "@/content/site";
 import { Logo as LogoMark } from "./Brand";
+import { RollText } from "./RollText";
 
 type Item = { label: string; href: string };
 
@@ -13,11 +14,11 @@ function NavLink({ item, pathname, className = "" }: { item: Item; pathname: str
     <Link
       href={item.href}
       aria-current={current ? "page" : undefined}
-      className={`pointer-events-auto transition-opacity hover:opacity-60 ${
+      className={`roll-host pointer-events-auto ${
         current ? "underline decoration-1 underline-offset-4" : ""
       } ${className}`}
     >
-      {item.label}
+      <RollText>{item.label}</RollText>
     </Link>
   );
 }
@@ -62,9 +63,9 @@ export function SiteHeader() {
             href={book.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="pointer-events-auto hidden transition-opacity hover:opacity-60 md:inline"
+            className="roll-host pointer-events-auto hidden md:inline"
           >
-            {book.label}
+            <RollText>{book.label}</RollText>
           </a>
         </div>
       </nav>

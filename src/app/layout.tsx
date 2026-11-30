@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter_Tight } from "next/font/google";
 import { MobileNav } from "@/components/MobileNav";
 import { PageTransition } from "@/components/PageTransition";
+import { ScrollReveals } from "@/components/ScrollReveals";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SmoothScroll } from "@/components/SmoothScroll";
@@ -33,7 +34,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${interTight.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        {/* Marks JS as available before first paint, so reveal-on-scroll
+            elements can start hidden without flashing. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="flex min-h-full flex-col font-sans">
         <SmoothScroll />
         <SiteHeader />
@@ -41,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteFooter />
         <MobileNav />
         <PageTransition />
+        <ScrollReveals />
       </body>
     </html>
   );

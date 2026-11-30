@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { RollText } from "./RollText";
 
 type Photo = { src: string; alt: string; wide?: boolean };
 
@@ -39,7 +40,12 @@ export function PhotoGrid({ photos }: { photos: readonly Photo[] }) {
     <>
       <ul className="grid grid-flow-dense grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
         {photos.map((photo, index) => (
-          <li key={photo.src} className={photo.wide ? "col-span-2" : ""}>
+          <li
+            key={photo.src}
+            data-reveal="image"
+            data-reveal-delay={String((index % 3) * 0.08)}
+            className={photo.wide ? "col-span-2" : ""}
+          >
             <button
               type="button"
               onClick={() => setOpen(index)}
@@ -75,20 +81,20 @@ export function PhotoGrid({ photos }: { photos: readonly Photo[] }) {
             <span>
               {String(open + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
             </span>
-            <button type="button" onClick={close} className="hover:opacity-70">
-              Close
+            <button type="button" onClick={close} className="roll-host">
+              <RollText>Close</RollText>
             </button>
           </div>
           <div className="relative flex-1" onClick={(event) => event.stopPropagation()}>
             <Image key={current.src} src={current.src} alt={current.alt} fill sizes="100vw" className="animate-fade-in object-contain" />
           </div>
           <div className="flex h-16 shrink-0 items-center justify-between px-5 text-[13px] sm:px-8" onClick={(event) => event.stopPropagation()}>
-            <button type="button" onClick={() => step(-1)} className="hover:opacity-70">
-              ← Previous
+            <button type="button" onClick={() => step(-1)} className="roll-host">
+              <RollText>← Previous</RollText>
             </button>
             <p className="hidden max-w-md truncate text-white/60 md:block">{current.alt}</p>
-            <button type="button" onClick={() => step(1)} className="hover:opacity-70">
-              Next →
+            <button type="button" onClick={() => step(1)} className="roll-host">
+              <RollText>Next →</RollText>
             </button>
           </div>
         </div>

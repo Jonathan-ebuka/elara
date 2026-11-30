@@ -47,3 +47,36 @@ body {
 body:has([data-hero-intro][data-state="pending"]) [data-site-chrome] {
   opacity: 0;
 }
+
+/* Hover "text roll" for buttons and links (see RollText). */
+.roll-text {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.3;
+  height: 1.3em;
+  vertical-align: top;
+}
+.roll-text > span {
+  display: inline-block;
+  text-shadow: 0 1.3em currentColor;
+  transition: transform 450ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+@media (hover: hover) {
+  .roll-host:hover .roll-text > span {
+    transform: translateY(-1.3em);
+  }
+}
+.roll-host:focus-visible .roll-text > span {
+  transform: translateY(-1.3em);
+}
+@media (prefers-reduced-motion: reduce) {
+  .roll-text > span {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Scroll reveals (see ScrollReveals): hidden until animated in. */
+.js [data-reveal] {
+  visibility: hidden;
+}

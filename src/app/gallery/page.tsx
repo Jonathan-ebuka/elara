@@ -13,7 +13,7 @@ export default function GalleryPage() {
   return (
     <main id="top" className="flex-1">
       <PageIntro eyebrow="Gallery" heading="Inside the Haus">
-        <p className="mt-8 max-w-xl text-xl font-medium tracking-[-0.01em] text-umber">
+        <p data-reveal="up" data-reveal-delay="0.3" className="mt-8 max-w-xl text-xl font-medium tracking-[-0.01em] text-umber">
           Treatment rooms, the studio and our classes.
         </p>
       </PageIntro>
