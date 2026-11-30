@@ -71,10 +71,12 @@ export function StaticSequence({ title, images, focus, services, menuHref }: Pro
         <Image src={focus.src} alt={focus.alt} fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative mx-auto grid max-w-6xl gap-14 px-5 py-28 sm:px-8">
-          <p data-fade className="text-[7.2vw] leading-[1.02] font-medium tracking-[-0.035em] uppercase md:text-[4.3vw]">
-            {services.map((service) => service.name).join(" / ")}
-          </p>
-          <div data-fade>
+          <ul data-fade className="text-center text-[6.6vw] leading-[1.02] font-medium tracking-[-0.035em] uppercase md:text-[3.6vw]">
+            {services.map((service) => (
+              <li key={service.name} className="text-balance">{service.name}</li>
+            ))}
+          </ul>
+          <div data-fade className="justify-self-center">
             <CtaPill label="View the menu" href={menuHref} />
           </div>
         </div>
