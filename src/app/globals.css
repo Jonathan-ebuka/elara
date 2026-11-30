@@ -9,7 +9,7 @@
   --color-ink: #3a2f27;
   --font-sans: var(--font-jost);
   --font-serif: var(--font-cormorant);
-  --font-display: var(--font-instrument);
+  --font-display: var(--font-inter-tight);
 }
 
 html {

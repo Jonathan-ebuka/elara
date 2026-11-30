@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Instrument_Serif, Jost } from "next/font/google";
+import { Cormorant_Garamond, Inter_Tight, Jost } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -10,10 +10,10 @@ const cormorant = Cormorant_Garamond({
   style: ["normal", "italic"],
 });
 
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: "400",
+  weight: "700",
 });
 
 const jost = Jost({
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${instrument.variable} ${jost.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${interTight.variable} ${jost.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>

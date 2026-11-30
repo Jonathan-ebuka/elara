@@ -12,8 +12,8 @@ type Props = {
   note: string;
 };
 
-/** Cursor reach, in multiples of the headline font size. */
-const RADIUS_EM = 1.3;
+/** How far outside a letter's box the cursor still counts as on it, in em. */
+const REACH_EM = 0.2;
 /** Fraction of the remaining distance covered per 60fps frame (~230ms to settle). */
 const EASE = 0.18;
 const MAX_SCALE = 1.05;
@@ -38,10 +38,6 @@ function useEffectEnabled() {
 }
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
-const smoothstep = (edge0: number, edge1: number, x: number) => {
-  const t = clamp01((x - edge0) / (edge1 - edge0));
-  return t * t * (3 - 2 * t);
-};
 
 type Char = {
   slot: HTMLElement;
@@ -51,6 +47,9 @@ type Char = {
   /** Centre of the character in page coordinates. */
   x: number;
   y: number;
+  /** Half the character box's width and height. */
+  halfWidth: number;
+  halfHeight: number;
   /** Eased influence, 0 (plain letter) to 1 (fully a tile). */
   value: number;
 };
@@ -94,21 +93,25 @@ export function Hero({ lines, tiles, cta, note }: Props) {
         shadow: slot.querySelector<HTMLElement>("[data-shadow]")!,
         x: 0,
         y: 0,
+        halfWidth: 0,
+        halfHeight: 0,
         value: 0,
       }),
     );
 
-    let radius = 1;
+    let reach = 0;
     let pointer: { x: number; y: number } | null = null;
     let frame = 0;
     let lastTime = 0;
 
     const measure = () => {
-      radius = parseFloat(getComputedStyle(heading).fontSize) * RADIUS_EM;
+      reach = parseFloat(getComputedStyle(heading).fontSize) * REACH_EM;
       for (const char of chars) {
         const rect = char.slot.getBoundingClientRect();
-        char.x = rect.left + rect.width / 2 + window.scrollX;
-        char.y = rect.top + rect.height / 2 + window.scrollY;
+        char.halfWidth = rect.width / 2;
+        char.halfHeight = rect.height / 2;
+        char.x = rect.left + char.halfWidth + window.scrollX;
+        char.y = rect.top + char.halfHeight + window.scrollY;
       }
     };
 
@@ -118,11 +121,26 @@ export function Hero({ lines, tiles, cta, note }: Props) {
       lastTime = time;
       const k = 1 - Math.pow(1 - EASE, dt / (1000 / 60));
 
+      // Exactly one letter is taken at a time: the one whose box is nearest
+      // the cursor. The easing below leaves the previous letters shrinking
+      // behind it, so they turn one after the other as the cursor travels.
+      let active: Char | null = null;
+      if (pointer) {
+        let nearest = reach;
+        for (const char of chars) {
+          const dx = Math.max(0, Math.abs(pointer.x - char.x) - char.halfWidth);
+          const dy = Math.max(0, Math.abs(pointer.y - char.y) - char.halfHeight);
+          const distance = Math.hypot(dx, dy);
+          if (distance < nearest) {
+            nearest = distance;
+            active = char;
+          }
+        }
+      }
+
       let moving = false;
       for (const char of chars) {
-        const target = pointer
-          ? 1 - smoothstep(0, radius, Math.hypot(pointer.x - char.x, pointer.y - char.y))
-          : 0;
+        const target = char === active ? 1 : 0;
         if (char.value === target) continue;
         const next = char.value + (target - char.value) * k;
         if (Math.abs(target - next) < SETTLED) {
@@ -192,7 +210,7 @@ export function Hero({ lines, tiles, cta, note }: Props) {
         <h1
           ref={headingRef}
           aria-label={lines.join(" ")}
-          className="font-display text-[14.5vw] leading-none tracking-[-0.02em] select-none md:text-[8.5vw]"
+          className="font-display text-[9vw] leading-[0.95] font-bold tracking-[-0.035em] uppercase select-none md:text-[8.5vw]"
         >
           {lines.map((line, lineIndex) => (
             <span
